@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>联系我们 · CoreSystems 信息技术有限公司</title>
+<meta name="description" content="预约 SAP Business One 免费评估，或咨询运维、升级、定制开发服务。CoreSystems 信息技术有限公司。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "联系 CoreSystems",
+  "url": "https://www.coresystems.cn/contact",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "CoreSystems 信息技术有限公司",
+    "email": "tiger.chen@coresystems.cn",
+    "url": "https://www.coresystems.cn"
+  }
+}
+</script>
+
+<style>
+:root{
+  --navy:#0b1220;--navy-2:#111c30;--navy-3:#162240;
+  --accent:#2d7dd2;--accent-2:#4a9eff;--gold:#c9a84c;--green:#4caf82;
+  --white:#f0f4fa;--muted:#8899b4;
+  --border:rgba(255,255,255,0.08);--border-2:rgba(255,255,255,0.14);
+  --mono:'IBM Plex Mono',monospace;--sans-en:'Inter',sans-serif;--sans-zh:'Noto Sans SC',sans-serif;
+  --r:3px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--sans-zh);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none}
+
+[data-lang="zh"] .en{display:none}
+[data-lang="en"] .zh{display:none}
+[data-lang="en"] body{font-family:var(--sans-en)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(11,18,32,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:32px;height:32px;background:var(--accent);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:500;color:#fff;letter-spacing:-1px;}
+.nav-logo-text{font-size:15px;font-weight:500;}
+.nav-logo-text span{color:var(--muted);font-weight:300;font-size:13px;display:block;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a.active{border-bottom:1px solid var(--accent);padding-bottom:2px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang-btn{font-family:var(--mono);font-size:11px;color:var(--muted);cursor:pointer;border:1px solid var(--border-2);padding:4px 10px;border-radius:var(--r);transition:all .2s;background:transparent;}
+.lang-btn:hover{color:var(--white);border-color:var(--accent)}
+.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:8px 20px;border-radius:var(--r);transition:background .2s;}
+.nav-cta:hover{background:var(--accent-2)}
+
+/* LAYOUT */
+.page-wrap{max-width:1100px;margin:0 auto;padding:80px 40px;}
+.page-grid{display:grid;grid-template-columns:360px 1fr;gap:60px;align-items:start;}
+
+/* LEFT PANEL */
+.left-panel{}
+.page-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;}
+.left-panel h1{font-size:clamp(24px,3.5vw,38px);font-weight:600;letter-spacing:-0.5px;line-height:1.25;margin-bottom:20px;}
+.left-panel h1 em{font-style:normal;color:var(--accent-2);}
+.left-panel p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:36px;}
+
+.contact-cards{display:flex;flex-direction:column;gap:2px;margin-bottom:36px;}
+.c-card{background:var(--navy-2);border:1px solid var(--border);padding:20px 22px;display:flex;align-items:flex-start;gap:14px;}
+.c-icon{font-family:var(--mono);font-size:16px;color:var(--accent-2);width:28px;flex-shrink:0;margin-top:2px;}
+.c-text{}
+.c-label{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.c-val{font-size:13px;color:var(--white);line-height:1.6;}
+.c-val a{color:var(--accent-2);}
+.c-val a:hover{text-decoration:underline;}
+
+.process-block{background:var(--navy-3);border:1px solid var(--border);border-radius:var(--r);padding:24px;}
+.process-block h4{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
+.process-steps{display:flex;flex-direction:column;gap:12px;}
+.p-step{display:flex;gap:14px;align-items:flex-start;}
+.p-num{font-family:var(--mono);font-size:11px;color:var(--accent);width:20px;flex-shrink:0;font-weight:500;margin-top:2px;}
+.p-txt{font-size:13px;color:var(--muted);line-height:1.6;}
+.p-txt strong{color:var(--white);font-weight:400;display:block;}
+
+/* FORM PANEL */
+.form-panel{background:var(--navy-2);border:1px solid var(--border);border-radius:var(--r);padding:40px;}
+
+.form-section{margin-bottom:32px;}
+.form-section:last-of-type{margin-bottom:0;}
+.form-sec-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.field:last-child{margin-bottom:0}
+.field.full{grid-column:1/-1}
+
+label{font-size:12px;color:var(--muted);letter-spacing:0.3px;display:flex;align-items:center;gap:5px;}
+label .req{color:var(--accent-2);font-size:14px;line-height:1;}
+
+input[type="text"],input[type="email"],input[type="tel"],select,textarea{
+  background:var(--navy-3);border:1px solid var(--border-2);color:var(--white);
+  font-family:var(--sans-zh);font-size:13px;padding:10px 14px;
+  border-radius:var(--r);outline:none;width:100%;
+  transition:border-color .15s;
+}
+[data-lang="en"] input,[data-lang="en"] select,[data-lang="en"] textarea{font-family:var(--sans-en)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:rgba(22,34,64,0.8);}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:0.6;}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238899b4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer;}
+select option{background:var(--navy-2);}
+textarea{resize:vertical;min-height:90px;line-height:1.7;}
+
+/* CHECKBOX / RADIO PILLS */
+.pill-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.pill{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;cursor:pointer;
+  background:var(--navy-3);border:1px solid var(--border-2);
+  color:var(--muted);padding:6px 12px;border-radius:var(--r);
+  transition:all .15s;user-select:none;
+}
+.pill:hover{border-color:var(--accent-2);color:var(--white);}
+.pill input{width:12px;height:12px;accent-color:var(--accent-2);cursor:pointer;margin:0;flex-shrink:0;}
+.pill.selected{border-color:var(--accent);background:rgba(45,125,210,0.12);color:var(--white);}
+
+/* SOURCE TAG */
+.source-hint{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:6px;display:block;}
+
+/* SUBMIT */
+.submit-row{display:flex;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap;}
+.btn-submit{
+  background:var(--accent);color:#fff;border:none;
+  font-family:var(--sans-zh);font-size:15px;font-weight:500;
+  padding:14px 36px;border-radius:var(--r);cursor:pointer;
+  transition:background .2s;white-space:nowrap;
+}
+[data-lang="en"] .btn-submit{font-family:var(--sans-en)}
+.btn-submit:hover{background:var(--accent-2)}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed;}
+.submit-note{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* SUCCESS */
+.success-panel{
+  display:none;
+  background:var(--navy-2);border:1px solid rgba(76,175,130,0.3);
+  border-radius:var(--r);padding:60px 40px;text-align:center;
+}
+.success-icon{font-size:36px;margin-bottom:20px;color:var(--green);}
+.success-panel h2{font-size:22px;font-weight:600;margin-bottom:12px;}
+.success-panel p{font-size:14px;color:var(--muted);line-height:1.8;max-width:400px;margin:0 auto;}
+
+/* FAQ */
+.faq-section{max-width:1100px;margin:0 auto;padding:0 40px 80px;}
+.faq-title{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:28px;}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.faq-item{background:var(--navy-2);border:1px solid var(--border);padding:24px 26px;}
+.faq-q{font-size:14px;font-weight:500;margin-bottom:10px;line-height:1.4;}
+.faq-a{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* FOOTER */
+footer{background:var(--navy-3);border-top:1px solid var(--border);padding:40px;text-align:center;}
+.footer-bottom p{font-size:12px;color:var(--muted);}
+
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .page-wrap{padding:52px 24px}
+  .page-grid{grid-template-columns:1fr;gap:36px}
+  .field-row{grid-template-columns:1fr}
+  .faq-section{padding:0 24px 60px}
+  .faq-grid{grid-template-columns:1fr}
+  footer{padding:32px 24px}
+  .form-panel{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">CS</div>
+    <div class="nav-logo-text">CoreSystems<span class="zh">信息技术有限公司</span><span class="en">Information Technology</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="coresystems_about.html" class="zh">关于我们</a>
+    <a href="coresystems_about.html" class="en">About</a>
+    <a href="coresystems_services.html" class="zh">服务</a>
+    <a href="coresystems_services.html" class="en">Services</a>
+    <a href="coresystems_industries.html" class="zh">行业</a>
+    <a href="coresystems_industries.html" class="en">Industries</a>
+    <a href="coresystems_cases.html" class="zh">案例</a>
+    <a href="coresystems_cases.html" class="en">Cases</a>
+    <a href="coresystems_contact.html" class="active zh">联系我们</a>
+    <a href="coresystems_contact.html" class="active en">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">EN / 中</button>
+    <a href="#form" class="nav-cta"><span class="zh">预约评估</span><span class="en">Book Assessment</span></a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-grid">
+
+    <!-- LEFT -->
+    <div class="left-panel">
+      <div class="page-eyebrow"><span class="zh">联系 · 预约评估</span><span class="en">Contact · Book Assessment</span></div>
+      <h1><span class="zh">告诉我们<br>您的 <em>SAP B1 现状</em>，<br>我们给出具体方案</span><span class="en">Tell us your <em>SAP B1 situation</em>, we'll give you a concrete plan</span></h1>
+      <p><span class="zh">填写右侧表单，我们的顾问将在 1 个工作日内与您联系，安排 30–45 分钟免费评估，给出服务组合建议和报价范围。无销售话术，只有具体问题和字段。</span><span class="en">Fill in the form. Our consultant will contact you within 1 working day to schedule a 30–45 minute free assessment with specific recommendations and indicative pricing. No sales pitch — just questions and field definitions.</span></p>
+
+      <div class="contact-cards">
+        <div class="c-card">
+          <div class="c-icon">@</div>
+          <div class="c-text">
+            <div class="c-label">Email</div>
+            <div class="c-val"><a href="mailto:tiger.chen@coresystems.cn">tiger.chen@coresystems.cn</a></div>
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-icon">↗</div>
+          <div class="c-text">
+            <div class="c-label"><span class="zh">官网</span><span class="en">Website</span></div>
+            <div class="c-val">www.coresystems.cn</div>
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-icon">◎</div>
+          <div class="c-text">
+            <div class="c-label"><span class="zh">交付覆盖</span><span class="en">Coverage</span></div>
+            <div class="c-val"><span class="zh">全国（远程为主，现场可选）</span><span class="en">National — remote-first, on-site available</span></div>
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-icon">⧗</div>
+          <div class="c-text">
+            <div class="c-label"><span class="zh">响应时间</span><span class="en">Response Time</span></div>
+            <div class="c-val"><span class="zh">1 个工作日内回复</span><span class="en">Response within 1 working day</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-block">
+        <h4><span class="zh">提交后流程</span><span class="en">What Happens Next</span></h4>
+        <div class="process-steps">
+          <div class="p-step">
+            <div class="p-num">01</div>
+            <div class="p-txt"><strong><span class="zh">顾问审阅表单</span><span class="en">Consultant reviews form</span></strong><span class="zh">了解您的行业、版本、现状和需求</span><span class="en">Understanding your industry, version, situation and needs</span></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">02</div>
+            <div class="p-txt"><strong><span class="zh">预约评估会议</span><span class="en">Assessment meeting scheduled</span></strong><span class="zh">30–45 分钟，电话或线上会议</span><span class="en">30–45 min, phone or video call</span></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">03</div>
+            <div class="p-txt"><strong><span class="zh">方案与报价</span><span class="en">Proposal & pricing</span></strong><span class="zh">具体服务组合建议 + 报价范围</span><span class="en">Specific service combination + indicative pricing</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div id="form">
+      <div class="form-panel" id="formPanel">
+
+        <!-- S1: Basic -->
+        <div class="form-section">
+          <div class="form-sec-label"><span class="zh">基本信息</span><span class="en">Basic Information</span></div>
+          <div class="field-row">
+            <div class="field">
+              <label><span class="zh">公司名称</span><span class="en">Company Name</span> <span class="req">*</span></label>
+              <input type="text" id="company_name" required placeholder="公司全称 / Company name">
+            </div>
+            <div class="field">
+              <label><span class="zh">联系人</span><span class="en">Contact Name</span> <span class="req">*</span></label>
+              <input type="text" id="contact_name" required placeholder="姓名 / Name">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label><span class="zh">手机 / 电话</span><span class="en">Phone</span> <span class="req">*</span></label>
+              <input type="tel" id="phone" required placeholder="138xxxx / +86...">
+            </div>
+            <div class="field">
+              <label><span class="zh">邮箱</span><span class="en">Email</span></label>
+              <input type="email" id="email" placeholder="便于发送报价 / For proposal delivery">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label><span class="zh">行业类型</span><span class="en">Industry</span> <span class="req">*</span></label>
+              <select id="industry">
+                <option value="">— <span class="zh">请选择</span><span class="en">Select</span> —</option>
+                <option value="贸易">贸易 / Trade</option>
+                <option value="工贸一体">工贸一体 / Mixed Mfg</option>
+                <option value="制造装配">制造 / 装配 / Manufacturing</option>
+                <option value="跨境电商">跨境电商 / Cross-border E-com</option>
+                <option value="食品分销">食品 / 分销 / F&B Distribution</option>
+                <option value="其他">其他 / Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><span class="zh">现有系统</span><span class="en">Current System</span></label>
+              <select id="current_system">
+                <option value="">— <span class="zh">请选择</span><span class="en">Select</span> —</option>
+                <option>无 / None</option>
+                <option>金蝶 K3 / 云星空</option>
+                <option>用友 U8 / NC</option>
+                <option>速达</option>
+                <option>Excel 为主</option>
+                <option>SAP B1（已有）</option>
+                <option>其他 / Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label><span class="zh">站点数</span><span class="en">No. of Sites</span></label>
+              <input type="text" id="sites" placeholder="如 2 个工厂 / e.g. 2 factories">
+            </div>
+            <div class="field">
+              <label><span class="zh">仓库数</span><span class="en">No. of Warehouses</span></label>
+              <input type="text" id="warehouses" placeholder="如 3 个 / e.g. 3">
+            </div>
+          </div>
+        </div>
+
+        <!-- S2: Service Need -->
+        <div class="form-section">
+          <div class="form-sec-label"><span class="zh">服务需求</span><span class="en">Service Needed</span></div>
+          <div class="field">
+            <label><span class="zh">主要需求（可多选）</span><span class="en">Primary need (multi-select)</span> <span class="req">*</span></label>
+            <div class="pill-group" id="svc_group">
+              <label class="pill"><input type="checkbox" value="新装上线">新装上线 Greenfield</label>
+              <label class="pill"><input type="checkbox" value="版本升级">版本升级 Upgrade</label>
+              <label class="pill"><input type="checkbox" value="日常运维">日常运维 Support</label>
+              <label class="pill"><input type="checkbox" value="定制开发">定制开发 Custom Dev</label>
+              <label class="pill"><input type="checkbox" value="第三方集成">第三方集成 Integration</label>
+              <label class="pill"><input type="checkbox" value="数据治理">数据治理 Data Gov</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- S3: Complexity (if B1 already in use) -->
+        <div class="form-section">
+          <div class="form-sec-label"><span class="zh">项目复杂度因子</span><span class="en">Complexity Factors</span></div>
+          <div class="field">
+            <label><span class="zh">涉及哪些复杂场景（可多选）</span><span class="en">Which complexity factors apply (multi-select)</span></label>
+            <div class="pill-group" id="complex_group">
+              <label class="pill"><input type="checkbox" value="多公司">多公司 / Multi-company</label>
+              <label class="pill"><input type="checkbox" value="批次序列">批次序列 / Batch-serial</label>
+              <label class="pill"><input type="checkbox" value="质检">质检 / QC</label>
+              <label class="pill"><input type="checkbox" value="外贸多币种">外贸多币种 / Multi-currency</label>
+              <label class="pill"><input type="checkbox" value="生产装配BOM">生产装配 BOM</label>
+              <label class="pill"><input type="checkbox" value="WMS/PDA">WMS / PDA</label>
+              <label class="pill"><input type="checkbox" value="电商对接">电商对接 / E-com integration</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:16px">
+            <label><span class="zh">当前 SAP B1 版本号（如已在用）</span><span class="en">Current SAP B1 version (if already in use)</span></label>
+            <input type="text" id="b1_version" placeholder="如 9.3 / 10.0-2309 / 不清楚">
+          </div>
+        </div>
+
+        <!-- S4: Timeline & Budget -->
+        <div class="form-section">
+          <div class="form-sec-label"><span class="zh">时间窗与预算</span><span class="en">Timeline & Budget</span></div>
+          <div class="field-row">
+            <div class="field">
+              <label><span class="zh">期望启动时间</span><span class="en">Expected Start</span></label>
+              <select id="timeline">
+                <option value="">— <span class="zh">请选择</span> —</option>
+                <option>1 个月内 / Within 1 month</option>
+                <option>1–3 个月 / 1–3 months</option>
+                <option>3–6 个月 / 3–6 months</option>
+                <option>6 个月以上 / 6+ months</option>
+                <option>暂不确定 / TBD</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><span class="zh">预算档（可选）</span><span class="en">Budget range (optional)</span></label>
+              <select id="budget">
+                <option value="">— <span class="zh">请选择</span> —</option>
+                <option>&lt; 15 万 / &lt; ¥150k</option>
+                <option>15 – 30 万 / ¥150k–300k</option>
+                <option>30 – 60 万 / ¥300k–600k</option>
+                <option>60 万以上 / ¥600k+</option>
+                <option>暂不透露 / Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- S5: Priority issues & contact preference -->
+        <div class="form-section">
+          <div class="form-sec-label"><span class="zh">补充说明</span><span class="en">Additional Notes</span></div>
+          <div class="field">
+            <label><span class="zh">当前最紧急的问题（选填）</span><span class="en">Most urgent issue (optional)</span></label>
+            <textarea id="urgent_issue" placeholder="如：系统报错 / 版本太旧 / 月末对不上账 / 接口老断…&#10;e.g. system errors / version too old / month-end discrepancy / integration dropping data…"></textarea>
+          </div>
+          <div class="field">
+            <label><span class="zh">期望沟通方式</span><span class="en">Preferred contact method</span></label>
+            <div class="pill-group" id="contact_pref">
+              <label class="pill"><input type="radio" name="contact_pref" value="电话">电话 Phone</label>
+              <label class="pill"><input type="radio" name="contact_pref" value="线上会议">线上会议 Video call</label>
+              <label class="pill"><input type="radio" name="contact_pref" value="邮件">邮件 Email</label>
+              <label class="pill"><input type="radio" name="contact_pref" value="上门拜访">上门拜访 On-site</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="submit-row">
+          <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">
+            <span class="zh">提交评估申请 →</span>
+            <span class="en">Submit Assessment Request →</span>
+          </button>
+          <div class="submit-note">
+            <span class="zh">提交后将发送至 tiger.chen@coresystems.cn<br>我们在 1 个工作日内回复</span>
+            <span class="en">Sent to tiger.chen@coresystems.cn<br>Response within 1 working day</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-panel" id="successPanel">
+        <div class="success-icon">✓</div>
+        <h2><span class="zh">申请已提交</span><span class="en">Request Submitted</span></h2>
+        <p><span class="zh">您的评估申请已发送至 tiger.chen@coresystems.cn。我们的顾问将在 1 个工作日内与您联系，安排评估会议。</span><span class="en">Your assessment request has been sent to tiger.chen@coresystems.cn. Our consultant will contact you within 1 working day to schedule the meeting.</span></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-title"><span class="zh">常见问题</span><span class="en">Frequently Asked Questions</span></div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-q"><span class="zh">免费评估包含什么？</span><span class="en">What does the free assessment include?</span></div>
+      <div class="faq-a"><span class="zh">30–45 分钟电话或线上会议，了解您的行业、现有系统、B1 版本与核心需求，给出初步服务组合建议和报价范围。不含正式需求文档，不收费。</span><span class="en">A 30–45 minute phone or video call to understand your industry, current system, B1 version and core needs, resulting in a preliminary service recommendation and indicative pricing. No formal scoping document; no charge.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span class="zh">我们没有停缴 SAP MA，可以直接升级吗？</span><span class="en">We've lapsed on SAP MA payments — can we still upgrade?</span></div>
+      <div class="faq-a"><span class="zh">可以沟通。停缴年数不同，方案不同。评估会议中我们会根据具体情况给出建议，包括重启 MA 的路径与费用估算。</span><span class="en">It depends on how long you've lapsed. We'll advise on options in the assessment call, including the path and cost estimate for reactivating MA.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span class="zh">定制开发的源代码归谁？</span><span class="en">Who owns the source code of custom development?</span></div>
+      <div class="faq-a"><span class="zh">归客户所有。所有定制 Addon 与集成接口的源代码随交付件移交，技术文档同步提供，不以代码换长期绑定。</span><span class="en">The client owns it. All custom Addon and integration source code is transferred at delivery, together with technical documentation. No code lock-in.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span class="zh">你们支持哪些 SAP B1 版本？</span><span class="en">Which SAP B1 versions do you support?</span></div>
+      <div class="faq-a"><span class="zh">支持 9.0 至最新版 10.0-2605。目前 SAP B1 最新版本为 10.0-2605，预计明年推出 11.0 版本。如您在用老版本，升级评估服务可帮助制定迁移路径。</span><span class="en">We support v9.0 through the latest 10.0-2605. SAP B1's current latest release is 10.0-2605; v11.0 is expected next year. If you're on a legacy version, our upgrade assessment service will map out the migration path.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span class="zh">运维合同最短签多久？</span><span class="en">What's the minimum support contract term?</span></div>
+      <div class="faq-a"><span class="zh">最短按季度签。年度合同可享优惠，且包含季度健康检查与新用户培训。合同模版可在评估会议后提供参考。</span><span class="en">Minimum term is quarterly. Annual contracts include discounts, quarterly health checks and new user training. A contract template is available after the assessment call.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span class="zh">你们能做现场服务吗？</span><span class="en">Do you provide on-site service?</span></div>
+      <div class="faq-a"><span class="zh">可以。我们以远程交付为主（响应更快、成本更低），但现场培训、上线保障与审计工作支持现场派驻。覆盖全国。</span><span class="en">Yes. We default to remote delivery (faster response, lower cost) but on-site deployment is available for training, go-live support and audits. Coverage is national.</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <p>© 2025 CoreSystems 信息技术有限公司 · tiger.chen@coresystems.cn · www.coresystems.cn</p>
+  </div>
+</footer>
+
+<script>
+emailjs.init('NPJ0nOuKstqCymAMB');
+
+function toggleLang(){
+  const html=document.documentElement;
+  html.dataset.lang=html.dataset.lang==='zh'?'en':'zh';
+}
+
+// Pill interactive highlight
+document.querySelectorAll('.pill input').forEach(inp=>{
+  inp.addEventListener('change',()=>{
+    if(inp.type==='radio'){
+      document.querySelectorAll(`input[name="${inp.name}"]`).forEach(r=>{
+        r.closest('.pill').classList.toggle('selected',r.checked);
+      });
+    } else {
+      inp.closest('.pill').classList.toggle('selected',inp.checked);
+    }
+  });
+});
+
+function getChecked(groupId){
+  return [...document.querySelectorAll(`#${groupId} input:checked`)].map(i=>i.value).join('、') || '—';
+}
+function getRadio(name){
+  const el=document.querySelector(`input[name="${name}"]:checked`);
+  return el?el.value:'—';
+}
+function v(id){return (document.getElementById(id)||{}).value||'—';}
+
+async function handleSubmit(){
+  const company=v('company_name'),contact=v('contact_name'),phone=v('phone');
+  if(company==='—'||contact==='—'||phone==='—'){
+    alert('请填写公司名称、联系人和手机号 / Please fill in company name, contact name and phone.');
+    return;
+  }
+  if(!document.querySelector('#svc_group input:checked')){
+    alert('请至少选择一项服务需求 / Please select at least one service need.');
+    return;
+  }
+
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;
+  btn.querySelector('.zh').textContent='发送中…';
+  btn.querySelector('.en').textContent='Sending…';
+
+  const msg=[
+    '=== CoreSystems 评估申请 ===',
+    '',
+    '【基本信息】',
+    `公司：${company}`,
+    `联系人：${contact}`,
+    `电话：${phone}`,
+    `邮箱：${v('email')}`,
+    `行业：${v('industry')}`,
+    `现有系统：${v('current_system')}`,
+    `站点数：${v('sites')}`,
+    `仓库数：${v('warehouses')}`,
+    '',
+    '【服务需求】',
+    `主要需求：${getChecked('svc_group')}`,
+    '',
+    '【复杂度因子】',
+    `复杂场景：${getChecked('complex_group')}`,
+    `当前B1版本：${v('b1_version')}`,
+    '',
+    '【时间与预算】',
+    `期望启动：${v('timeline')}`,
+    `预算档：${v('budget')}`,
+    '',
+    '【补充说明】',
+    `紧急问题：${v('urgent_issue')}`,
+    `沟通方式：${getRadio('contact_pref')}`,
+    '',
+    `来源标签：source=website-contact-form`,
+  ].join('\n');
+
+  try{
+    await emailjs.send('service_jm3pa4m','template_bnxl3nl',{
+      to_email:'tiger.chen@coresystems.cn',
+      subject:`SAP B1 评估申请 — ${company}`,
+      message:msg,
+      company_name:company,
+      contact_name:contact,
+      phone:phone,
+    });
+    document.getElementById('formPanel').style.display='none';
+    document.getElementById('successPanel').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    console.error(err);
+    btn.disabled=false;
+    btn.querySelector('.zh').textContent='提交评估申请 →';
+    btn.querySelector('.en').textContent='Submit Assessment Request →';
+    alert('发送失败，请直接发邮件至 tiger.chen@coresystems.cn\nError: '+(err.text||JSON.stringify(err)));
+  }
+}
+</script>
+</body>
+</html>

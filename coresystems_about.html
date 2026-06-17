@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我们 · CoreSystems 信息技术有限公司</title>
+<meta name="description" content="CoreSystems 信息技术有限公司 — SAP Business One 实施、运维、定制开发服务商。覆盖贸易、工贸一体、制造装配、跨境电商行业。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "CoreSystems 信息技术有限公司",
+  "alternateName": "CoreSystems Information Technology Co., Ltd.",
+  "url": "https://www.coresystems.cn",
+  "logo": "https://www.coresystems.cn/logo.png",
+  "description": "SAP Business One 实施、运维、定制开发、版本升级服务商，覆盖贸易、工贸、制造、跨境电商行业。",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "tiger.chen@coresystems.cn",
+    "contactType": "sales",
+    "availableLanguage": ["Chinese", "English"]
+  },
+  "areaServed": "CN",
+  "knowsAbout": ["SAP Business One", "ERP Implementation", "SAP B1 Support", "SAP B1 Customization"]
+}
+</script>
+
+<style>
+/* ── TOKENS ─────────────────────────────────────────── */
+:root {
+  --navy:    #0b1220;
+  --navy-2:  #111c30;
+  --navy-3:  #162240;
+  --blue:    #1e3a5f;
+  --accent:  #2d7dd2;
+  --accent-2:#4a9eff;
+  --gold:    #c9a84c;
+  --white:   #f0f4fa;
+  --muted:   #8899b4;
+  --border:  rgba(255,255,255,0.08);
+  --border-2:rgba(255,255,255,0.14);
+  --mono:    'IBM Plex Mono', monospace;
+  --sans-en: 'Inter', sans-serif;
+  --sans-zh: 'Noto Sans SC', sans-serif;
+  --r: 3px;
+}
+
+/* ── RESET ───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:var(--sans-zh);
+  font-weight:300;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ── LANG SWITCH ─────────────────────────────────────── */
+[data-lang="zh"] .en{display:none}
+[data-lang="en"] .zh{display:none}
+[data-lang="en"] body{font-family:var(--sans-en)}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(11,18,32,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-mark{
+  width:32px;height:32px;
+  background:var(--accent);
+  border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:500;
+  color:#fff;letter-spacing:-1px;
+}
+.nav-logo-text{
+  font-size:15px;font-weight:500;letter-spacing:0.3px;
+}
+.nav-logo-text span{color:var(--muted);font-weight:300;font-size:13px;display:block;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{
+  font-size:13px;color:var(--muted);
+  transition:color .2s;letter-spacing:0.3px;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a.active{border-bottom:1px solid var(--accent);padding-bottom:2px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang-btn{
+  font-family:var(--mono);font-size:11px;
+  color:var(--muted);cursor:pointer;
+  border:1px solid var(--border-2);
+  padding:4px 10px;border-radius:var(--r);
+  transition:all .2s;background:transparent;
+}
+.lang-btn:hover{color:var(--white);border-color:var(--accent)}
+.nav-cta{
+  background:var(--accent);color:#fff;
+  font-size:13px;font-weight:500;
+  padding:8px 20px;border-radius:var(--r);
+  transition:background .2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--accent-2)}
+
+/* ── HERO ─────────────────────────────────────────────── */
+.hero{
+  padding:100px 40px 80px;
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:3px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(28px,4vw,46px);
+  font-weight:600;line-height:1.2;
+  letter-spacing:-0.5px;
+  margin-bottom:24px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent-2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{
+  font-size:15px;color:var(--muted);line-height:1.8;
+  margin-bottom:36px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--accent);color:#fff;
+  padding:12px 28px;border-radius:var(--r);
+  font-size:14px;font-weight:500;
+  transition:background .2s;
+}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{
+  border:1px solid var(--border-2);color:var(--muted);
+  padding:12px 28px;border-radius:var(--r);
+  font-size:14px;
+  transition:all .2s;
+}
+.btn-ghost:hover{color:var(--white);border-color:var(--accent)}
+
+/* FACT CARD cluster */
+.hero-facts{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.fact-card{
+  background:var(--navy-2);
+  padding:28px 24px;
+  border:1px solid var(--border);
+}
+.fact-card:first-child{border-radius:var(--r) 0 0 0}
+.fact-card:nth-child(2){border-radius:0 var(--r) 0 0}
+.fact-card:nth-child(3){border-radius:0 0 0 var(--r)}
+.fact-card:last-child{border-radius:0 0 var(--r) 0}
+.fact-num{
+  font-family:var(--mono);font-size:32px;font-weight:500;
+  color:var(--accent-2);line-height:1;margin-bottom:6px;
+}
+.fact-num sup{font-size:16px;vertical-align:super}
+.fact-label{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── DIVIDER ─────────────────────────────────────────── */
+.divider{
+  border:none;
+  border-top:1px solid var(--border);
+  margin:0 40px;
+}
+
+/* ── SECTION ─────────────────────────────────────────── */
+.section{padding:80px 40px;max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:3px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:14px;
+}
+.section-title{
+  font-size:clamp(22px,3vw,34px);font-weight:600;
+  letter-spacing:-0.3px;margin-bottom:12px;
+}
+.section-sub{font-size:15px;color:var(--muted);max-width:600px;line-height:1.8}
+
+/* ── IDENTITY BLOCK ──────────────────────────────────── */
+.identity-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  margin-top:52px;
+}
+.id-block{
+  background:var(--navy-2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:32px;
+}
+.id-block-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:16px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.id-row{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  gap:16px;
+}
+.id-row:last-child{border-bottom:none}
+.id-key{font-size:12px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.id-val{font-size:13px;color:var(--white);text-align:right;line-height:1.5}
+.id-val.accent{color:var(--accent-2)}
+.id-val.tag-wrap{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.tag{
+  font-family:var(--mono);font-size:10px;
+  background:rgba(45,125,210,0.15);
+  color:var(--accent-2);
+  border:1px solid rgba(45,125,210,0.3);
+  padding:2px 8px;border-radius:2px;
+}
+
+/* ── PARTNER BADGE ───────────────────────────────────── */
+.partner-strip{
+  background:var(--navy-3);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:24px 32px;
+  margin-top:40px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.partner-badge{
+  background:rgba(45,125,210,0.12);
+  border:1px solid rgba(45,125,210,0.25);
+  border-radius:var(--r);
+  padding:10px 20px;
+  font-size:13px;font-weight:500;color:var(--accent-2);
+  white-space:nowrap;
+}
+.partner-note{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ── CAPABILITY MATRIX (Signature element) ───────────── */
+.cap-wrap{margin-top:52px;overflow-x:auto}
+.cap-table{
+  width:100%;border-collapse:collapse;
+  font-size:13px;
+}
+.cap-table th{
+  background:var(--navy-3);
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;
+  color:var(--gold);text-transform:uppercase;
+  padding:14px 16px;text-align:left;
+  border:1px solid var(--border);
+  white-space:nowrap;
+}
+.cap-table td{
+  padding:13px 16px;
+  border:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.6;
+}
+.cap-table tr:hover td{background:rgba(255,255,255,0.02)}
+.cap-table .service-name{
+  font-weight:500;color:var(--white);
+  white-space:nowrap;
+}
+.cap-table .modules{
+  font-family:var(--mono);font-size:11px;color:var(--accent-2);
+}
+.cap-table .industries{font-size:12px;color:var(--muted)}
+.cap-table .timeline{
+  font-family:var(--mono);font-size:12px;color:var(--gold);
+  white-space:nowrap;
+}
+.dot-yes{color:#4caf82;font-size:16px}
+.dot-no{color:var(--border-2);font-size:16px}
+
+/* ── TEAM / VALUES ───────────────────────────────────── */
+.values-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  margin-top:52px;
+}
+.value-card{
+  background:var(--navy-2);border:1px solid var(--border);
+  padding:32px 28px;
+}
+.value-icon{
+  font-family:var(--mono);font-size:20px;color:var(--accent-2);
+  margin-bottom:16px;
+}
+.value-title{font-size:16px;font-weight:600;margin-bottom:10px}
+.value-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{
+  background:var(--navy-3);
+  border-top:1px solid var(--border);
+  padding:60px 40px 40px;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+}
+.footer-brand p{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7;max-width:280px}
+.footer-col h4{
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:16px;
+}
+.footer-col a,.footer-col p{
+  display:block;font-size:13px;color:var(--muted);margin-bottom:8px;
+  transition:color .2s;line-height:1.6;
+}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{
+  max-width:1100px;margin:40px auto 0;
+  padding-top:20px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:12px;color:var(--muted)}
+
+/* Company facts block (machine-readable anchor) */
+.company-facts{
+  background:var(--navy-2);border:1px solid var(--border);
+  border-radius:var(--r);padding:24px 28px;margin-top:32px;
+}
+.company-facts h4{
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:14px;
+}
+.cf-row{font-size:12px;color:var(--muted);margin-bottom:6px;line-height:1.6}
+.cf-row strong{color:var(--white);font-weight:400}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:60px 24px 48px}
+  .identity-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .section{padding:60px 24px}
+  .divider{margin:0 24px}
+}
+@media(max-width:600px){
+  .hero-facts{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  .partner-strip{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">CS</div>
+    <div class="nav-logo-text">
+      CoreSystems
+      <span class="zh">信息技术有限公司</span>
+      <span class="en">Information Technology</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="coresystems_about.html" class="active zh">关于我们</a>
+    <a href="coresystems_about.html" class="active en">About</a>
+    <a href="coresystems_services.html" class="zh">服务</a>
+    <a href="coresystems_services.html" class="en">Services</a>
+    <a href="coresystems_industries.html" class="zh">行业</a>
+    <a href="coresystems_industries.html" class="en">Industries</a>
+    <a href="coresystems_cases.html" class="zh">案例</a>
+    <a href="coresystems_cases.html" class="en">Cases</a>
+    <a href="coresystems_contact.html" class="zh">联系我们</a>
+    <a href="coresystems_contact.html" class="en">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">EN / 中</button>
+    <a href="coresystems_contact.html" class="nav-cta">
+      <span class="zh">预约评估</span>
+      <span class="en">Book Assessment</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════ -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <span class="zh">关于 CoreSystems · SAP Business One 服务商</span>
+      <span class="en">About CoreSystems · SAP Business One Partner</span>
+    </div>
+    <h1>
+      <span class="zh">我们把 SAP B1<br>变成<em>可交付的结果</em><br>而不是实施项目</span>
+      <span class="en">We turn SAP B1 into<br><em>delivered outcomes</em><br>not implementation projects</span>
+    </h1>
+    <p class="hero-desc">
+      <span class="zh">CoreSystems 专注 SAP Business One 全生命周期服务：新装上线、版本升级、运维支持、定制开发与第三方集成。我们用字段和清单交付，而不是 PPT 与承诺。</span>
+      <span class="en">CoreSystems specialises in the full SAP Business One lifecycle: greenfield implementation, version upgrades, ongoing support, custom development and third-party integration. We deliver with checklists and field definitions — not slide decks and promises.</span>
+    </p>
+    <div class="hero-actions">
+      <a href="coresystems_contact.html" class="btn-primary">
+        <span class="zh">预约免费评估 →</span>
+        <span class="en">Book Free Assessment →</span>
+      </a>
+      <a href="coresystems_services.html" class="btn-ghost">
+        <span class="zh">查看服务清单</span>
+        <span class="en">View Service Catalogue</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-facts">
+    <div class="fact-card">
+      <div class="fact-num">10<sup>+</sup></div>
+      <div class="fact-label zh">SAP B1 专注服务年限</div>
+      <div class="fact-label en">Years focused on SAP B1</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">50<sup>+</sup></div>
+      <div class="fact-label zh">交付上线客户数</div>
+      <div class="fact-label en">Go-live clients delivered</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">4</div>
+      <div class="fact-label zh">覆盖核心行业</div>
+      <div class="fact-label en">Core industries covered</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">v10</div>
+      <div class="fact-label zh">当前支持最新版本</div>
+      <div class="fact-label en">Latest B1 version supported</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ IDENTITY ══════════════════════════════════════════ -->
+<div class="section" id="identity">
+  <div class="section-eyebrow">
+    <span class="zh">公司身份 · 可核验事实</span>
+    <span class="en">Company Identity · Verifiable Facts</span>
+  </div>
+  <div class="section-title">
+    <span class="zh">我们是谁</span>
+    <span class="en">Who We Are</span>
+  </div>
+  <div class="section-sub">
+    <span class="zh">以下所有信息均为可核验事实。我们不使用无法验证的合作级别描述。</span>
+    <span class="en">All information below is verifiable. We do not use unverifiable partner tier claims.</span>
+  </div>
+
+  <div class="identity-grid">
+    <div class="id-block">
+      <div class="id-block-label zh">企业基本信息</div>
+      <div class="id-block-label en">Company Facts</div>
+      <div class="id-row">
+        <span class="id-key zh">全称</span>
+        <span class="id-key en">Legal Name</span>
+        <span class="id-val">CoreSystems 信息技术有限公司</span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">英文名</span>
+        <span class="id-key en">English Name</span>
+        <span class="id-val">CoreSystems Information Technology Co., Ltd.</span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">官方邮箱</span>
+        <span class="id-key en">Official Email</span>
+        <span class="id-val accent">tiger.chen@coresystems.cn</span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">官网域名</span>
+        <span class="id-key en">Domain</span>
+        <span class="id-val">www.coresystems.cn</span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">交付范围</span>
+        <span class="id-key en">Delivery Coverage</span>
+        <span class="id-val zh">全国（远程为主，现场可选）</span>
+        <span class="id-val en">National (remote-first, on-site available)</span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">服务语言</span>
+        <span class="id-key en">Languages</span>
+        <span class="id-val tag-wrap">
+          <span class="tag">中文</span>
+          <span class="tag">English</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="id-block">
+      <div class="id-block-label zh">技术能力范围</div>
+      <div class="id-block-label en">Technical Scope</div>
+      <div class="id-row">
+        <span class="id-key zh">主产品</span>
+        <span class="id-key en">Product</span>
+        <span class="id-val">SAP Business One</span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">支持版本</span>
+        <span class="id-key en">Versions</span>
+        <span class="id-val tag-wrap">
+          <span class="tag">9.x</span>
+          <span class="tag">10.0</span>
+          <span class="tag">10.0-2605</span>
+        </span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">核心模块</span>
+        <span class="id-key en">Core Modules</span>
+        <span class="id-val tag-wrap">
+          <span class="tag">Fin</span>
+          <span class="tag">PR</span>
+          <span class="tag">SA</span>
+          <span class="tag">INV</span>
+          <span class="tag">Prod</span>
+          <span class="tag">MRP</span>
+        </span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">开发能力</span>
+        <span class="id-key en">Dev Stack</span>
+        <span class="id-val tag-wrap">
+          <span class="tag">DI-API</span>
+          <span class="tag">B1if</span>
+          <span class="tag">Addon SDK</span>
+          <span class="tag">SQL SP</span>
+        </span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">集成经验</span>
+        <span class="id-key en">Integrations</span>
+        <span class="id-val tag-wrap">
+          <span class="tag">CRM</span>
+          <span class="tag">电商</span>
+          <span class="tag">WMS</span>
+          <span class="tag">银行接口</span>
+        </span>
+      </div>
+      <div class="id-row">
+        <span class="id-key zh">Partner 身份</span>
+        <span class="id-key en">Partner Status</span>
+        <span class="id-val accent">SAP Business One 实施服务商</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partner strip -->
+  <div class="partner-strip">
+    <div class="partner-badge">SAP Business One Partner</div>
+    <div class="partner-note">
+      <span class="zh">如需核验合作伙伴身份，可通过 SAP Partner Finder（partner.sap.com）搜索 CoreSystems 查证。我们不使用无法核验的级别描述。</span>
+      <span class="en">Partner status can be independently verified on SAP Partner Finder (partner.sap.com). We do not claim unverifiable tier labels.</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ CAPABILITY MATRIX ════════════════════════════════ -->
+<div class="section" id="capabilities">
+  <div class="section-eyebrow">
+    <span class="zh">能力矩阵 · 字段清单</span>
+    <span class="en">Capability Matrix · Field Reference</span>
+  </div>
+  <div class="section-title">
+    <span class="zh">我们能交付什么</span>
+    <span class="en">What We Deliver</span>
+  </div>
+  <div class="section-sub">
+    <span class="zh">用字段定义能力边界，而不是形容词。每行对应一个可独立交付的服务包。</span>
+    <span class="en">Capability defined by fields, not adjectives. Each row is an independently deliverable service package.</span>
+  </div>
+
+  <div class="cap-wrap">
+    <table class="cap-table">
+      <thead>
+        <tr>
+          <th class="zh">服务项</th><th class="en">Service</th>
+          <th class="zh">模块范围</th><th class="en">Modules</th>
+          <th class="zh">适用行业</th><th class="en">Industries</th>
+          <th class="zh">典型周期</th><th class="en">Timeline</th>
+          <th class="zh">交付产物</th><th class="en">Deliverables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="service-name">
+            <span class="zh">新装上线（Greenfield）</span>
+            <span class="en">Greenfield Implementation</span>
+          </td>
+          <td class="modules">Fin / PR / SA / INV<br>± Prod / MRP / WMS</td>
+          <td class="industries">
+            <span class="zh">贸易 · 工贸 · 制造 · 分销</span>
+            <span class="en">Trade · Mfg · Distribution</span>
+          </td>
+          <td class="timeline">6 – 12 w</td>
+          <td style="font-size:12px;color:var(--muted)">
+            <span class="zh">需求文档 / 数据模板 / UAT用例 / 权限模型 / 培训材料</span>
+            <span class="en">Scope doc / Data templates / UAT cases / Auth model / Training</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="service-name">
+            <span class="zh">多公司 / 集团合并</span>
+            <span class="en">Multi-Company / Consolidation</span>
+          </td>
+          <td class="modules">Fin + 跨公司交易<br>统一主数据</td>
+          <td class="industries">
+            <span class="zh">集团型企业</span>
+            <span class="en">Group / Holding</span>
+          </td>
+          <td class="timeline">8 – 16 w</td>
+          <td style="font-size:12px;color:var(--muted)">
+            <span class="zh">科目映射 / IC交易规则 / 合并报表逻辑</span>
+            <span class="en">Chart mapping / IC rules / Consolidation logic</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="service-name">
+            <span class="zh">版本升级</span>
+            <span class="en">Version Upgrade</span>
+          </td>
+          <td class="modules">全模块 / Addon 兼容性</td>
+          <td class="industries">
+            <span class="zh">所有行业</span>
+            <span class="en">All industries</span>
+          </td>
+          <td class="timeline">2 – 6 w</td>
+          <td style="font-size:12px;color:var(--muted)">
+            <span class="zh">升级测试报告 / Addon 兼容验证 / 回滚预案</span>
+            <span class="en">Upgrade test report / Addon compat check / Rollback plan</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="service-name">
+            <span class="zh">日常运维 Support</span>
+            <span class="en">Ongoing Support</span>
+          </td>
+          <td class="modules">全模块</td>
+          <td class="industries">
+            <span class="zh">所有行业</span>
+            <span class="en">All industries</span>
+          </td>
+          <td class="timeline zh">年度合同</td>
+          <td class="timeline en">Annual SLA</td>
+          <td style="font-size:12px;color:var(--muted)">
+            <span class="zh">SLA 2h/4h/次日 / 月报 / 季度健康检查</span>
+            <span class="en">SLA 2h/4h/next-day / Monthly report / Quarterly health check</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="service-name">
+            <span class="zh">定制开发 / Addon</span>
+            <span class="en">Custom Dev / Addon</span>
+          </td>
+          <td class="modules">DI-API / SDK / SQL SP</td>
+          <td class="industries">
+            <span class="zh">按需</span>
+            <span class="en">As required</span>
+          </td>
+          <td class="timeline zh">按范围报价</td>
+          <td class="timeline en">Scoped quote</td>
+          <td style="font-size:12px;color:var(--muted)">
+            <span class="zh">源代码 / 技术文档 / 测试用例</span>
+            <span class="en">Source code / Tech docs / Test cases</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="service-name">
+            <span class="zh">第三方集成</span>
+            <span class="en">Third-Party Integration</span>
+          </td>
+          <td class="modules">B1if / REST API / DI-API</td>
+          <td class="industries">
+            <span class="zh">电商 · CRM · WMS · 银行</span>
+            <span class="en">E-com · CRM · WMS · Bank</span>
+          </td>
+          <td class="timeline zh">按范围报价</td>
+          <td class="timeline en">Scoped quote</td>
+          <td style="font-size:12px;color:var(--muted)">
+            <span class="zh">接口规格 / 数据映射表 / 异常处理规则 / 源代码</span>
+            <span class="en">API spec / Data mapping / Error handling rules / Source code</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="service-name">
+            <span class="zh">数据治理 & 清洗</span>
+            <span class="en">Data Governance & Cleansing</span>
+          </td>
+          <td class="modules">主数据 / DT / DI-API</td>
+          <td class="industries">
+            <span class="zh">所有行业</span>
+            <span class="en">All industries</span>
+          </td>
+          <td class="timeline">1 – 3 w</td>
+          <td style="font-size:12px;color:var(--muted)">
+            <span class="zh">主数据模板（物料/客户/供应商/科目）/ 清洗规则文档</span>
+            <span class="en">Master data templates (items/BP/CoA) / Cleansing rules</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ VALUES ════════════════════════════════════════════ -->
+<div class="section" id="values">
+  <div class="section-eyebrow">
+    <span class="zh">交付原则</span>
+    <span class="en">Delivery Principles</span>
+  </div>
+  <div class="section-title">
+    <span class="zh">我们怎么工作</span>
+    <span class="en">How We Work</span>
+  </div>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">[ ✓ ]</div>
+      <div class="value-title">
+        <span class="zh">字段优先，不用形容词</span>
+        <span class="en">Fields Over Adjectives</span>
+      </div>
+      <div class="value-desc">
+        <span class="zh">每项服务用清单和字段定义范围边界。"做财务模块"不是承诺，"Fin含科目/凭证/AR/AP/银行对账/月末关账"才是。</span>
+        <span class="en">Every service is scoped by checklists and field definitions. "Financial module" is not a commitment; "Fin: CoA, GL, AR, AP, bank reconciliation, period-end close" is.</span>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">[ § ]</div>
+      <div class="value-title">
+        <span class="zh">上线门禁，不靠感觉</span>
+        <span class="en">Go-Live Gates, Not Gut Feel</span>
+      </div>
+      <div class="value-desc">
+        <span class="zh">每个项目设置可量化的上线门禁：UAT 通过率、打印模板验收、月末关账演练、数据差异率阈值——全部写入合同。</span>
+        <span class="en">Every project has quantifiable go-live gates: UAT pass rate, print template sign-off, period-end rehearsal, data variance threshold — all written into the contract.</span>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">[ ↗ ]</div>
+      <div class="value-title">
+        <span class="zh">源代码归客户所有</span>
+        <span class="en">Source Code Belongs to You</span>
+      </div>
+      <div class="value-desc">
+        <span class="zh">所有定制开发的 Addon 与接口，源代码随交付件一并移交。不以代码换长期绑定，技术文档同步交付。</span>
+        <span class="en">All custom Addon and integration source code is handed over with every delivery. No code lock-in; technical documentation delivered alongside.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">CS</div>
+        <div class="nav-logo-text">
+          CoreSystems
+          <span style="color:var(--muted);font-size:12px;display:block">信息技术有限公司</span>
+        </div>
+      </div>
+      <p class="zh">SAP Business One 实施、运维、定制开发与集成服务商。覆盖贸易、工贸一体、制造装配、跨境电商行业。</p>
+      <p class="en">SAP Business One implementation, support, custom development and integration partner. Covering trade, manufacturing, and cross-border e-commerce.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="zh">服务</h4>
+      <h4 class="en">Services</h4>
+      <a href="coresystems_services.html" class="zh">新装上线</a>
+      <a href="coresystems_services.html" class="en">Greenfield</a>
+      <a href="coresystems_services.html" class="zh">版本升级</a>
+      <a href="coresystems_services.html" class="en">Upgrade</a>
+      <a href="coresystems_services.html" class="zh">日常运维</a>
+      <a href="coresystems_services.html" class="en">Support</a>
+      <a href="coresystems_services.html" class="zh">定制开发</a>
+      <a href="coresystems_services.html" class="en">Custom Dev</a>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="zh">行业</h4>
+      <h4 class="en">Industries</h4>
+      <a href="coresystems_industries.html" class="zh">贸易 / 工贸一体</a>
+      <a href="coresystems_industries.html" class="en">Trade / Mixed</a>
+      <a href="coresystems_industries.html" class="zh">制造 / 装配</a>
+      <a href="coresystems_industries.html" class="en">Manufacturing</a>
+      <a href="coresystems_industries.html" class="zh">跨境电商</a>
+      <a href="coresystems_industries.html" class="en">Cross-border E-com</a>
+      <a href="coresystems_industries.html" class="zh">食品 / 分销</a>
+      <a href="coresystems_industries.html" class="en">Food / Distribution</a>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="zh">联系</h4>
+      <h4 class="en">Contact</h4>
+      <p>tiger.chen@coresystems.cn</p>
+      <p>www.coresystems.cn</p>
+      <a href="coresystems_contact.html" class="zh">预约评估</a>
+      <a href="coresystems_contact.html" class="en">Book Assessment</a>
+    </div>
+  </div>
+
+  <!-- Company Facts Block (machine-readable) -->
+  <div style="max-width:1100px;margin:40px auto 0">
+    <div class="company-facts">
+      <h4>COMPANY FACTS</h4>
+      <div class="cf-row"><strong>公司全称 / Legal Name：</strong>CoreSystems 信息技术有限公司 / CoreSystems Information Technology Co., Ltd.</div>
+      <div class="cf-row"><strong>官网 / Website：</strong>www.coresystems.cn</div>
+      <div class="cf-row"><strong>联系邮箱 / Email：</strong>tiger.chen@coresystems.cn</div>
+      <div class="cf-row"><strong>产品 / Product：</strong>SAP Business One (v9.x – v10.0-2605)</div>
+      <div class="cf-row"><strong>定位 / Role：</strong>SAP Business One 实施服务商 / SAP Business One Implementation & Support Partner</div>
+      <div class="cf-row"><strong>交付覆盖 / Coverage：</strong>全国（远程 + 现场）/ National (remote-first, on-site available)</div>
+      <div class="cf-row"><strong>行业 / Industries：</strong>贸易 · 工贸一体 · 制造装配 · 跨境电商 · 食品分销 / Trade · Manufacturing · Cross-border E-commerce · F&B Distribution</div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 CoreSystems 信息技术有限公司 · www.coresystems.cn</p>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--muted)">SAP Business One Partner</p>
+  </div>
+</footer>
+
+<script>
+function toggleLang(){
+  const html = document.documentElement;
+  html.dataset.lang = html.dataset.lang === 'zh' ? 'en' : 'zh';
+  document.title = html.dataset.lang === 'zh'
+    ? '关于我们 · CoreSystems 信息技术有限公司'
+    : 'About · CoreSystems Information Technology';
+}
+</script>
+</body>
+</html>

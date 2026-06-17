@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服务总览 · CoreSystems 信息技术有限公司</title>
+<meta name="description" content="CoreSystems SAP Business One 全周期服务：新装上线、版本升级、日常运维、定制开发、第三方集成、数据治理。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "SAP Business One Implementation and Support",
+  "provider": {
+    "@type": "Organization",
+    "name": "CoreSystems 信息技术有限公司",
+    "url": "https://www.coresystems.cn"
+  },
+  "areaServed": "CN",
+  "description": "SAP Business One 新装上线、版本升级、日常运维、定制开发、第三方集成服务"
+}
+</script>
+
+<style>
+:root {
+  --navy:    #0b1220;
+  --navy-2:  #111c30;
+  --navy-3:  #162240;
+  --blue:    #1e3a5f;
+  --accent:  #2d7dd2;
+  --accent-2:#4a9eff;
+  --gold:    #c9a84c;
+  --green:   #4caf82;
+  --white:   #f0f4fa;
+  --muted:   #8899b4;
+  --border:  rgba(255,255,255,0.08);
+  --border-2:rgba(255,255,255,0.14);
+  --mono:    'IBM Plex Mono', monospace;
+  --sans-en: 'Inter', sans-serif;
+  --sans-zh: 'Noto Sans SC', sans-serif;
+  --r: 3px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--sans-zh);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none}
+
+[data-lang="zh"] .en{display:none}
+[data-lang="en"] .zh{display:none}
+[data-lang="en"] body{font-family:var(--sans-en)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(11,18,32,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:32px;height:32px;background:var(--accent);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:500;color:#fff;letter-spacing:-1px;}
+.nav-logo-text{font-size:15px;font-weight:500;letter-spacing:0.3px;}
+.nav-logo-text span{color:var(--muted);font-weight:300;font-size:13px;display:block;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .2s;letter-spacing:0.3px;}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a.active{border-bottom:1px solid var(--accent);padding-bottom:2px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang-btn{font-family:var(--mono);font-size:11px;color:var(--muted);cursor:pointer;border:1px solid var(--border-2);padding:4px 10px;border-radius:var(--r);transition:all .2s;background:transparent;}
+.lang-btn:hover{color:var(--white);border-color:var(--accent)}
+.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:8px 20px;border-radius:var(--r);transition:background .2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--accent-2)}
+
+/* PAGE HEADER */
+.page-header{padding:80px 40px 60px;max-width:1100px;margin:0 auto;border-bottom:1px solid var(--border);}
+.page-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;}
+.page-header h1{font-size:clamp(26px,4vw,44px);font-weight:600;letter-spacing:-0.5px;line-height:1.2;margin-bottom:16px;}
+.page-header h1 em{font-style:normal;color:var(--accent-2);}
+.page-header p{font-size:15px;color:var(--muted);max-width:640px;line-height:1.8;}
+
+/* SERVICE NAV TABS */
+.service-tabs{
+  background:var(--navy-2);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+  display:flex;gap:0;overflow-x:auto;
+  scrollbar-width:none;
+}
+.service-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:18px 24px;
+  font-size:13px;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.stab:hover{color:var(--white)}
+.stab.active{color:var(--white);border-bottom-color:var(--accent)}
+.stab-num{font-family:var(--mono);font-size:10px;color:var(--accent);background:rgba(45,125,210,0.15);padding:2px 6px;border-radius:2px;}
+
+/* SECTION */
+.section{padding:72px 40px;max-width:1100px;margin:0 auto;}
+.section-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-size:clamp(20px,3vw,32px);font-weight:600;letter-spacing:-0.3px;margin-bottom:12px;}
+.section-sub{font-size:14px;color:var(--muted);max-width:620px;line-height:1.8;margin-bottom:48px;}
+
+.divider{border:none;border-top:1px solid var(--border);margin:0 40px;}
+
+/* SERVICE CARD */
+.svc-card{
+  background:var(--navy-2);border:1px solid var(--border);
+  border-radius:var(--r);
+  display:grid;grid-template-columns:280px 1fr;
+  margin-bottom:2px;
+  transition:border-color .2s;
+}
+.svc-card:hover{border-color:var(--border-2)}
+.svc-left{
+  padding:36px 32px;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:16px;
+}
+.svc-id{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:2px;}
+.svc-name{font-size:18px;font-weight:600;line-height:1.3;}
+.svc-timeline{
+  font-family:var(--mono);font-size:12px;
+  background:rgba(45,125,210,0.12);border:1px solid rgba(45,125,210,0.2);
+  color:var(--accent-2);padding:4px 10px;border-radius:2px;
+  display:inline-block;width:fit-content;
+}
+.svc-tag-wrap{display:flex;flex-wrap:wrap;gap:4px;}
+.stag{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,0.05);border:1px solid var(--border-2);color:var(--muted);padding:2px 8px;border-radius:2px;}
+
+.svc-right{padding:36px 36px;}
+.svc-right h4{font-size:12px;font-family:var(--mono);color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;margin-top:24px;}
+.svc-right h4:first-child{margin-top:0}
+
+.checklist{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.checklist li{
+  font-size:13px;color:var(--muted);
+  display:flex;align-items:flex-start;gap:10px;line-height:1.6;
+}
+.checklist li::before{content:'→';color:var(--accent);font-family:var(--mono);font-size:12px;flex-shrink:0;margin-top:2px;}
+.checklist li strong{color:var(--white);font-weight:400;}
+
+.svc-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:4px;}
+.svc-mini-block{}
+.svc-mini-block p{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* SLA TABLE */
+.sla-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;}
+.sla-table th{background:var(--navy-3);font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;padding:10px 14px;text-align:left;border:1px solid var(--border);}
+.sla-table td{padding:10px 14px;border:1px solid var(--border);color:var(--muted);}
+.sla-table td:first-child{color:var(--white);font-weight:500;}
+.sla-table .ok{color:var(--green)}
+.sla-table .na{color:var(--border-2)}
+
+/* CTA BAND */
+.cta-band{
+  background:var(--navy-3);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:48px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  flex-wrap:wrap;
+  margin:72px 40px;
+  max-width:1100px;
+  margin-left:auto;margin-right:auto;
+}
+.cta-band h2{font-size:clamp(18px,3vw,28px);font-weight:600;letter-spacing:-0.3px;margin-bottom:8px;}
+.cta-band p{font-size:14px;color:var(--muted);max-width:500px;line-height:1.8;}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0;}
+.btn-primary{background:var(--accent);color:#fff;padding:12px 28px;border-radius:var(--r);font-size:14px;font-weight:500;transition:background .2s;}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{border:1px solid var(--border-2);color:var(--muted);padding:12px 28px;border-radius:var(--r);font-size:14px;transition:all .2s;}
+.btn-ghost:hover{color:var(--white);border-color:var(--accent)}
+
+/* FOOTER */
+footer{background:var(--navy-3);border-top:1px solid var(--border);padding:48px 40px 32px;}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;}
+.footer-brand p{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.7;max-width:280px;}
+.footer-links{display:flex;gap:48px;flex-wrap:wrap;}
+.footer-col h4{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+.footer-col a,.footer-col p{display:block;font-size:13px;color:var(--muted);margin-bottom:8px;transition:color .2s;}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{max-width:1100px;margin:32px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:12px;color:var(--muted);}
+
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .page-header{padding:60px 24px 40px}
+  .service-tabs{padding:0 20px}
+  .svc-card{grid-template-columns:1fr}
+  .svc-left{border-right:none;border-bottom:1px solid var(--border)}
+  .section{padding:52px 24px}
+  .cta-band{margin:52px 24px;padding:36px 28px}
+  .divider{margin:0 24px}
+  .svc-grid-2{grid-template-columns:1fr}
+  footer{padding:40px 24px 28px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">CS</div>
+    <div class="nav-logo-text">CoreSystems<span class="zh">信息技术有限公司</span><span class="en">Information Technology</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="coresystems_about.html" class="zh">关于我们</a>
+    <a href="coresystems_about.html" class="en">About</a>
+    <a href="coresystems_services.html" class="active zh">服务</a>
+    <a href="coresystems_services.html" class="active en">Services</a>
+    <a href="coresystems_industries.html" class="zh">行业</a>
+    <a href="coresystems_industries.html" class="en">Industries</a>
+    <a href="coresystems_cases.html" class="zh">案例</a>
+    <a href="coresystems_cases.html" class="en">Cases</a>
+    <a href="coresystems_contact.html" class="zh">联系我们</a>
+    <a href="coresystems_contact.html" class="en">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">EN / 中</button>
+    <a href="coresystems_contact.html" class="nav-cta"><span class="zh">预约评估</span><span class="en">Book Assessment</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow"><span class="zh">服务目录 · SAP Business One</span><span class="en">Service Catalogue · SAP Business One</span></div>
+  <h1><span class="zh">每项服务，<em>用清单定义</em>，<br>而不是用形容词承诺</span><span class="en">Every service <em>defined by checklists</em>,<br>not promised by adjectives</span></h1>
+  <p><span class="zh">以下 7 个服务包覆盖 SAP B1 全生命周期。每项均含模块范围、交付产物、典型周期与定价基准，可单独签约，也可组合打包。</span><span class="en">7 service packages covering the full SAP B1 lifecycle. Each includes module scope, deliverables, typical timeline and pricing basis. Engageable individually or as a bundle.</span></p>
+</div>
+
+<!-- SERVICE TABS -->
+<div class="service-tabs">
+  <div class="stab active" onclick="scrollTo('s01')"><span class="stab-num">01</span><span class="zh">新装上线</span><span class="en">Greenfield</span></div>
+  <div class="stab" onclick="scrollTo('s02')"><span class="stab-num">02</span><span class="zh">多公司</span><span class="en">Multi-Co</span></div>
+  <div class="stab" onclick="scrollTo('s03')"><span class="stab-num">03</span><span class="zh">版本升级</span><span class="en">Upgrade</span></div>
+  <div class="stab" onclick="scrollTo('s04')"><span class="stab-num">04</span><span class="zh">日常运维</span><span class="en">Support</span></div>
+  <div class="stab" onclick="scrollTo('s05')"><span class="stab-num">05</span><span class="zh">定制开发</span><span class="en">Custom Dev</span></div>
+  <div class="stab" onclick="scrollTo('s06')"><span class="stab-num">06</span><span class="zh">第三方集成</span><span class="en">Integration</span></div>
+  <div class="stab" onclick="scrollTo('s07')"><span class="stab-num">07</span><span class="zh">数据治理</span><span class="en">Data Gov</span></div>
+</div>
+
+<!-- ═══ S01 GREENFIELD ════════════════════════════════ -->
+<div class="section" id="s01">
+  <div class="section-eyebrow">SERVICE 01</div>
+  <div class="section-title"><span class="zh">新装上线（Greenfield Implementation）</span><span class="en">Greenfield Implementation</span></div>
+  <div class="section-sub"><span class="zh">从零开始搭建 SAP B1 环境，含需求确认、主数据建立、模块配置、数据迁移、UAT、培训到上线支持的完整交付。</span><span class="en">Full build from scratch: requirements, master data, module configuration, data migration, UAT, training and go-live support.</span></div>
+
+  <div class="svc-card">
+    <div class="svc-left">
+      <div class="svc-id">SVC-01 · GREENFIELD</div>
+      <div class="svc-name"><span class="zh">新装上线</span><span class="en">Greenfield Implementation</span></div>
+      <div class="svc-timeline"><span class="zh">典型周期：6 – 12 周</span><span class="en">Timeline: 6 – 12 weeks</span></div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">MODULES</div>
+        <div class="svc-tag-wrap">
+          <span class="stag">Fin</span><span class="stag">PR</span><span class="stag">SA</span><span class="stag">INV</span><span class="stag">±Prod</span><span class="stag">±MRP</span><span class="stag">±WMS</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">INDUSTRIES</div>
+        <div class="svc-tag-wrap">
+          <span class="stag zh">贸易</span><span class="stag en">Trade</span>
+          <span class="stag zh">工贸一体</span><span class="stag en">Mixed Mfg</span>
+          <span class="stag zh">制造</span><span class="stag en">Manufacturing</span>
+          <span class="stag zh">分销</span><span class="stag en">Distribution</span>
+        </div>
+      </div>
+    </div>
+    <div class="svc-right">
+      <h4><span class="zh">标准交付物（所有项目必含）</span><span class="en">Standard Deliverables (included in all projects)</span></h4>
+      <ul class="checklist">
+        <li><strong class="zh">需求确认文档</strong><strong class="en">Requirements sign-off document</strong> <span class="zh">— 业务流程 → B1 流程映射，含例外处理规则</span><span class="en">— business process → B1 flow mapping incl. exception rules</span></li>
+        <li><strong class="zh">主数据模板</strong><strong class="en">Master data templates</strong> <span class="zh">— 物料 / 客户 / 供应商 / 科目 / 银行（含字段说明与填写规范）</span><span class="en">— Items / Business Partners / CoA / Banks (with field definitions and fill rules)</span></li>
+        <li><strong class="zh">权限模型</strong><strong class="en">Authorization model</strong> <span class="zh">— 角色清单 / 对象权限矩阵 / 审批流程定义</span><span class="en">— Role list / object permission matrix / approval workflow definitions</span></li>
+        <li><strong class="zh">UAT 测试用例包</strong><strong class="en">UAT test case pack</strong> <span class="zh">— 主数据 / 采购 / 销售 / 库存 / 财务月末 / 打印模板 / 报表共 6 类</span><span class="en">— 6 categories: master data / purchasing / sales / inventory / period-end / print / reports</span></li>
+        <li><strong class="zh">打印模板</strong><strong class="en">Print templates</strong> <span class="zh">— 报价单 / 订单 / 发货单 / 发票（Crystal Reports）</span><span class="en">— Quotation / Order / Delivery / Invoice (Crystal Reports)</span></li>
+        <li><strong class="zh">培训材料</strong><strong class="en">Training materials</strong> <span class="zh">— 按角色拆分操作手册 + 现场或线上培训</span><span class="en">— Role-based operation manuals + on-site or remote training sessions</span></li>
+        <li><strong class="zh">上线门禁检查表</strong><strong class="en">Go-live gate checklist</strong> <span class="zh">— UAT 通过率≥95% / 数据核对完成 / 关账演练通过</span><span class="en">— UAT pass rate ≥95% / data reconciliation complete / period-end rehearsal passed</span></li>
+      </ul>
+
+      <h4><span class="zh">可选扩展范围（另行报价）</span><span class="en">Optional scope extensions (separately quoted)</span></h4>
+      <div class="svc-grid-2">
+        <div class="svc-mini-block">
+          <p><span class="stag" style="margin-bottom:6px;display:inline-block;">+生产 Production</span><br><span class="zh">BOM / 工单 / 外协 / 汇报 / 标准成本或移动平均（二选一，需在项目初期锁定）</span><span class="en">BOM / Work orders / Subcontracting / Reporting / Standard cost or Moving average (locked at project start)</span></p>
+        </div>
+        <div class="svc-mini-block">
+          <p><span class="stag" style="margin-bottom:6px;display:inline-block;">+WMS 仓储</span><br><span class="zh">多仓库 / 批次序列 / PDA扫码 / 条码打印 / 库位管理</span><span class="en">Multi-warehouse / Batch-serial / PDA scan / Barcode print / Bin management</span></p>
+        </div>
+        <div class="svc-mini-block">
+          <p><span class="stag" style="margin-bottom:6px;display:inline-block;">+外贸 Trade</span><br><span class="zh">多币种 / 外汇重估 / 进出口报关辅助 / LC跟踪</span><span class="en">Multi-currency / FX revaluation / Import-export assist / LC tracking</span></p>
+        </div>
+        <div class="svc-mini-block">
+          <p><span class="stag" style="margin-bottom:6px;display:inline-block;">+BI 报表</span><br><span class="zh">Power BI / Crystal / SQL SP 报表开发（按报表数量报价）</span><span class="en">Power BI / Crystal / SQL SP report development (quoted per report count)</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══ S02 MULTI-CO ══════════════════════════════════ -->
+<div class="section" id="s02">
+  <div class="section-eyebrow">SERVICE 02</div>
+  <div class="section-title"><span class="zh">多公司 / 集团合并</span><span class="en">Multi-Company / Group Consolidation</span></div>
+  <div class="section-sub"><span class="zh">集团型企业跨公司账务处理、统一主数据治理与合并报表架构设计。</span><span class="en">Cross-entity accounting, unified master data governance and consolidated reporting architecture for group structures.</span></div>
+
+  <div class="svc-card">
+    <div class="svc-left">
+      <div class="svc-id">SVC-02 · MULTI-CO</div>
+      <div class="svc-name"><span class="zh">多公司 / 集团合并</span><span class="en">Multi-Company / Consolidation</span></div>
+      <div class="svc-timeline"><span class="zh">典型周期：8 – 16 周</span><span class="en">Timeline: 8 – 16 weeks</span></div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">MODULES</div>
+        <div class="svc-tag-wrap"><span class="stag">Fin</span><span class="stag">IC-Transactions</span><span class="stag">Master Data</span><span class="stag">±Consolidation</span></div>
+      </div>
+    </div>
+    <div class="svc-right">
+      <h4><span class="zh">交付清单</span><span class="en">Deliverables</span></h4>
+      <ul class="checklist">
+        <li><strong class="zh">科目映射表</strong><strong class="en">Chart of accounts mapping</strong> <span class="zh">— 各主体科目与集团合并科目对照</span><span class="en">— entity CoA to group consolidation CoA</span></li>
+        <li><strong class="zh">跨公司交易规则</strong><strong class="en">Intercompany transaction rules</strong> <span class="zh">— IC往来科目 / 自动对消 / 内部利润抵消逻辑</span><span class="en">— IC accounts / auto-elimination / internal profit elimination</span></li>
+        <li><strong class="zh">统一主数据治理</strong><strong class="en">Unified master data governance</strong> <span class="zh">— 物料编码统一规则 / 客供商 BP 跨公司共享策略</span><span class="en">— unified item coding rules / BP cross-company sharing policy</span></li>
+        <li><strong class="zh">合并报表逻辑文档</strong><strong class="en">Consolidation reporting logic</strong> <span class="zh">— 合并资产负债表 / 利润表生成规则</span><span class="en">— consolidated BS / P&L generation rules</span></li>
+        <li><strong class="zh">中央采购架构</strong><strong class="en">Central procurement structure</strong> <span class="zh">（可选）代购流程 / 费用分摊规则</span><span class="en">(optional) central PO flow / cost allocation rules</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══ S03 UPGRADE ═══════════════════════════════════ -->
+<div class="section" id="s03">
+  <div class="section-eyebrow">SERVICE 03</div>
+  <div class="section-title"><span class="zh">版本升级</span><span class="en">Version Upgrade</span></div>
+  <div class="section-sub"><span class="zh">从旧版本（9.x / 早期 10.0）升级至最新版 10.0-2605，含 Addon 兼容性验证与回滚预案。</span><span class="en">Upgrade from legacy versions (9.x / early 10.0) to the latest 10.0-2605, including Addon compatibility validation and rollback plan.</span></div>
+
+  <div class="svc-card">
+    <div class="svc-left">
+      <div class="svc-id">SVC-03 · UPGRADE</div>
+      <div class="svc-name"><span class="zh">版本升级</span><span class="en">Version Upgrade</span></div>
+      <div class="svc-timeline"><span class="zh">典型周期：2 – 6 周</span><span class="en">Timeline: 2 – 6 weeks</span></div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">LATEST VERSION</div>
+        <div class="svc-tag-wrap"><span class="stag">SAP B1 10.0-2605</span></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">FROM VERSION</div>
+        <div class="svc-tag-wrap"><span class="stag">9.0</span><span class="stag">9.1</span><span class="stag">9.2</span><span class="stag">9.3</span><span class="stag">10.0-early</span></div>
+      </div>
+    </div>
+    <div class="svc-right">
+      <h4><span class="zh">升级流程 & 交付物</span><span class="en">Upgrade Process & Deliverables</span></h4>
+      <ul class="checklist">
+        <li><strong class="zh">现状评估报告</strong><strong class="en">Current state assessment</strong> <span class="zh">— 版本差异分析 / Addon 清单 / 定制开发盘点 / 风险评级</span><span class="en">— version gap analysis / Addon inventory / custom dev audit / risk rating</span></li>
+        <li><strong class="zh">Addon 兼容性验证</strong><strong class="en">Addon compatibility check</strong> <span class="zh">— 在测试环境逐一验证每个 Addon，给出兼容/需改造/需重写结论</span><span class="en">— each Addon tested in sandbox: compatible / needs rework / needs rewrite</span></li>
+        <li><strong class="zh">数据迁移验证</strong><strong class="en">Data migration validation</strong> <span class="zh">— 升级前后数据完整性核对（凭证数 / 余额 / 库存数量）</span><span class="en">— pre/post data integrity check (transaction count / balances / stock qty)</span></li>
+        <li><strong class="zh">升级测试报告</strong><strong class="en">Upgrade test report</strong> <span class="zh">— 关键业务场景回归测试结果</span><span class="en">— regression test results for key business scenarios</span></li>
+        <li><strong class="zh">回滚预案</strong><strong class="en">Rollback plan</strong> <span class="zh">— 触发条件 / 执行步骤 / 预计恢复时间</span><span class="en">— trigger conditions / execution steps / estimated recovery time</span></li>
+        <li><strong class="zh">差异变化说明</strong><strong class="en">Change delta documentation</strong> <span class="zh">— 新版本功能变化对现有操作的影响说明（给最终用户）</span><span class="en">— impact of version changes on existing workflows (for end users)</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══ S04 SUPPORT ═══════════════════════════════════ -->
+<div class="section" id="s04">
+  <div class="section-eyebrow">SERVICE 04</div>
+  <div class="section-title"><span class="zh">日常运维 Support</span><span class="en">Ongoing Support</span></div>
+  <div class="section-sub"><span class="zh">年度运维合同：涵盖日常答疑、故障处理、补丁跟进、用户培训与季度健康检查。</span><span class="en">Annual support contract covering daily Q&A, incident handling, patch tracking, user training and quarterly health checks.</span></div>
+
+  <div class="svc-card">
+    <div class="svc-left">
+      <div class="svc-id">SVC-04 · SUPPORT</div>
+      <div class="svc-name"><span class="zh">日常运维 Support</span><span class="en">Ongoing Support</span></div>
+      <div class="svc-timeline"><span class="zh">合同周期：年度 / 季度</span><span class="en">Contract: Annual / Quarterly</span></div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">SLA TIERS</div>
+        <div class="svc-tag-wrap"><span class="stag">基础版</span><span class="stag">标准版</span><span class="stag">专属版</span></div>
+      </div>
+    </div>
+    <div class="svc-right">
+      <h4><span class="zh">SLA 级别对照</span><span class="en">SLA Tier Comparison</span></h4>
+      <table class="sla-table">
+        <thead>
+          <tr>
+            <th><span class="zh">服务项</span><span class="en">Item</span></th>
+            <th><span class="zh">基础版</span><span class="en">Basic</span></th>
+            <th><span class="zh">标准版</span><span class="en">Standard</span></th>
+            <th><span class="zh">专属版</span><span class="en">Premium</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="zh">首响应时间</span><span class="en">First response</span></td>
+            <td><span class="zh">次日</span><span class="en">Next day</span></td>
+            <td>4h</td>
+            <td>2h</td>
+          </tr>
+          <tr>
+            <td><span class="zh">服务时间</span><span class="en">Hours</span></td>
+            <td>9×5</td>
+            <td>9×6</td>
+            <td>7×24</td>
+          </tr>
+          <tr>
+            <td><span class="zh">远程支持</span><span class="en">Remote support</span></td>
+            <td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+          </tr>
+          <tr>
+            <td><span class="zh">现场支持</span><span class="en">On-site support</span></td>
+            <td class="na">—</td>
+            <td><span class="zh">每季1次</span><span class="en">1×/quarter</span></td>
+            <td><span class="zh">按需</span><span class="en">On demand</span></td>
+          </tr>
+          <tr>
+            <td><span class="zh">月度运维报告</span><span class="en">Monthly report</span></td>
+            <td class="na">—</td><td class="ok">✓</td><td class="ok">✓</td>
+          </tr>
+          <tr>
+            <td><span class="zh">季度健康检查</span><span class="en">Quarterly health check</span></td>
+            <td class="na">—</td><td class="ok">✓</td><td class="ok">✓</td>
+          </tr>
+          <tr>
+            <td><span class="zh">新用户培训</span><span class="en">New user training</span></td>
+            <td class="na">—</td>
+            <td><span class="zh">每年2次</span><span class="en">2×/year</span></td>
+            <td><span class="zh">不限次数</span><span class="en">Unlimited</span></td>
+          </tr>
+          <tr>
+            <td><span class="zh">专属顾问</span><span class="en">Dedicated consultant</span></td>
+            <td class="na">—</td><td class="na">—</td><td class="ok">✓</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4 style="margin-top:28px"><span class="zh">标准服务内容（所有版本包含）</span><span class="en">Standard items (all tiers)</span></h4>
+      <ul class="checklist">
+        <li><span class="zh">日常操作问题答疑（远程）</span><span class="en">Daily operation Q&A (remote)</span></li>
+        <li><span class="zh">SAP B1 补丁 / 热修包跟踪与建议</span><span class="en">Patch / hotfix tracking and advisory</span></li>
+        <li><span class="zh">紧急故障响应（数据库崩溃 / 登录异常 / 系统无响应）</span><span class="en">Emergency incident response (DB crash / login failure / system hang)</span></li>
+        <li><span class="zh">年度运维合同模版可提前提供参考</span><span class="en">Annual support contract template available upon request</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══ S05 CUSTOM DEV ════════════════════════════════ -->
+<div class="section" id="s05">
+  <div class="section-eyebrow">SERVICE 05</div>
+  <div class="section-title"><span class="zh">定制开发 / Addon</span><span class="en">Custom Development / Addon</span></div>
+  <div class="section-sub"><span class="zh">基于 SAP B1 SDK / DI-API 的功能增强开发，源代码随交付件一并移交。</span><span class="en">Functional enhancement development using SAP B1 SDK / DI-API. Source code handed over with every delivery.</span></div>
+
+  <div class="svc-card">
+    <div class="svc-left">
+      <div class="svc-id">SVC-05 · CUSTOM DEV</div>
+      <div class="svc-name"><span class="zh">定制开发 / Addon</span><span class="en">Custom Development</span></div>
+      <div class="svc-timeline"><span class="zh">周期：按范围评估</span><span class="en">Timeline: scope-based</span></div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">TECH STACK</div>
+        <div class="svc-tag-wrap"><span class="stag">DI-API</span><span class="stag">B1 SDK</span><span class="stag">SQL SP</span><span class="stag">Crystal</span><span class="stag">B1if</span></div>
+      </div>
+    </div>
+    <div class="svc-right">
+      <h4><span class="zh">常见定制场景</span><span class="en">Common Customisation Scenarios</span></h4>
+      <ul class="checklist">
+        <li><span class="zh">审批工作流增强</span><span class="en">Approval workflow enhancements</span> <span class="zh">— 多级审批 / 条件触发 / 邮件通知</span><span class="en">— multi-level / condition-based / email notification</span></li>
+        <li><span class="zh">自动过账逻辑</span><span class="en">Auto-posting logic</span> <span class="zh">— 电商订单自动生成 SO / 出库 / AR</span><span class="en">— e-commerce orders auto-generate SO / delivery / AR</span></li>
+        <li><span class="zh">报表与看板</span><span class="en">Reports and dashboards</span> <span class="zh">— Crystal / SQL SP / Power BI 嵌入</span><span class="en">— Crystal / SQL SP / Power BI embed</span></li>
+        <li><span class="zh">条码 / PDA 功能</span><span class="en">Barcode / PDA functions</span> <span class="zh">— 扫码入库 / 出库 / 盘点 / 序列号绑定</span><span class="en">— scan-in / scan-out / stock count / serial binding</span></li>
+        <li><span class="zh">打印模板深度定制</span><span class="en">Deep print template customisation</span> <span class="zh">— 含条件显示 / 二维码 / 多语言</span><span class="en">— conditional display / QR codes / multi-language</span></li>
+      </ul>
+      <h4><span class="zh">交付承诺</span><span class="en">Delivery Commitment</span></h4>
+      <ul class="checklist">
+        <li><strong class="zh">源代码移交</strong><strong class="en">Source code handover</strong> <span class="zh">— 所有定制开发产物，源代码随交付件一并归客户所有</span><span class="en">— all custom development source code transferred to client at delivery</span></li>
+        <li><strong class="zh">技术文档</strong><strong class="en">Technical documentation</strong> <span class="zh">— 含功能说明 / 数据库变更 / 接口规格</span><span class="en">— function spec / DB changes / interface spec</span></li>
+        <li><strong class="zh">测试用例</strong><strong class="en">Test cases</strong> <span class="zh">— 每个功能点含对应验收测试用例</span><span class="en">— acceptance test cases for each feature</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══ S06 INTEGRATION ══════════════════════════════ -->
+<div class="section" id="s06">
+  <div class="section-eyebrow">SERVICE 06</div>
+  <div class="section-title"><span class="zh">第三方系统集成</span><span class="en">Third-Party Integration</span></div>
+  <div class="section-sub"><span class="zh">将 SAP B1 与 CRM、电商平台、WMS、银行等外部系统打通，含接口规格、数据映射与异常处理机制。</span><span class="en">Connecting SAP B1 to CRM, e-commerce platforms, WMS, banking and other external systems. Includes API spec, data mapping and error handling.</span></div>
+
+  <div class="svc-card">
+    <div class="svc-left">
+      <div class="svc-id">SVC-06 · INTEGRATION</div>
+      <div class="svc-name"><span class="zh">第三方集成</span><span class="en">Third-Party Integration</span></div>
+      <div class="svc-timeline"><span class="zh">周期：按范围评估</span><span class="en">Timeline: scope-based</span></div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">TECH</div>
+        <div class="svc-tag-wrap"><span class="stag">B1if</span><span class="stag">REST API</span><span class="stag">DI-API</span><span class="stag">SQL SP</span></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">COMMON TARGETS</div>
+        <div class="svc-tag-wrap">
+          <span class="stag">CRM</span><span class="stag zh">电商平台</span><span class="stag en">E-com</span>
+          <span class="stag">WMS</span><span class="stag zh">银行接口</span><span class="stag en">Bank API</span>
+          <span class="stag">MES</span><span class="stag">OA</span>
+        </div>
+      </div>
+    </div>
+    <div class="svc-right">
+      <h4><span class="zh">交付产物</span><span class="en">Deliverables</span></h4>
+      <ul class="checklist">
+        <li><strong class="zh">接口规格文档</strong><strong class="en">API specification document</strong> <span class="zh">— 字段映射 / 数据方向 / 频率 / 鉴权方式</span><span class="en">— field mapping / data direction / frequency / auth method</span></li>
+        <li><strong class="zh">数据映射表</strong><strong class="en">Data mapping table</strong> <span class="zh">— 源系统字段 ↔ B1 字段逐一对照，含默认值与转换规则</span><span class="en">— source field ↔ B1 field one-to-one, incl. defaults and transform rules</span></li>
+        <li><strong class="zh">异常处理规则</strong><strong class="en">Error handling rules</strong> <span class="zh">— 延迟 / 丢数据 / 重复提交 / 报错的处理策略与告警机制</span><span class="en">— delay / data loss / duplicate / error handling strategy and alert mechanism</span></li>
+        <li><strong class="zh">源代码移交</strong><strong class="en">Source code handover</strong> <span class="zh">— 同 SVC-05 承诺，集成代码归客户所有</span><span class="en">— same as SVC-05, integration code belongs to client</span></li>
+        <li><strong class="zh">上线后监控建议</strong><strong class="en">Post-go-live monitoring advisory</strong> <span class="zh">— 日志审计 / 数据核对频率 / 告警阈值建议</span><span class="en">— log audit / reconciliation frequency / alert threshold recommendations</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══ S07 DATA GOV ══════════════════════════════════ -->
+<div class="section" id="s07">
+  <div class="section-eyebrow">SERVICE 07</div>
+  <div class="section-title"><span class="zh">数据治理 & 清洗</span><span class="en">Data Governance & Cleansing</span></div>
+  <div class="section-sub"><span class="zh">主数据标准化、历史数据清洗与导入，是每个实施项目成功的基础，也可独立承接。</span><span class="en">Master data standardisation, historical data cleansing and import. The foundation of every successful implementation — also available as a standalone engagement.</span></div>
+
+  <div class="svc-card">
+    <div class="svc-left">
+      <div class="svc-id">SVC-07 · DATA GOV</div>
+      <div class="svc-name"><span class="zh">数据治理 & 清洗</span><span class="en">Data Governance & Cleansing</span></div>
+      <div class="svc-timeline"><span class="zh">典型周期：1 – 3 周</span><span class="en">Timeline: 1 – 3 weeks</span></div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px;">SCOPE</div>
+        <div class="svc-tag-wrap"><span class="stag zh">物料主数据</span><span class="stag en">Item Master</span><span class="stag zh">客供商</span><span class="stag en">Business Partners</span><span class="stag zh">科目</span><span class="stag en">CoA</span><span class="stag zh">银行</span><span class="stag en">Banks</span></div>
+      </div>
+    </div>
+    <div class="svc-right">
+      <h4><span class="zh">交付产物</span><span class="en">Deliverables</span></h4>
+      <ul class="checklist">
+        <li><strong class="zh">主数据标准模板</strong><strong class="en">Master data standard templates</strong> <span class="zh">— 物料 / 客户 / 供应商 / 科目 / 银行，每字段含填写规范与示例</span><span class="en">— Items / Customers / Vendors / CoA / Banks, every field with fill rules and examples</span></li>
+        <li><strong class="zh">数据清洗规则文档</strong><strong class="en">Data cleansing rules document</strong> <span class="zh">— 重复记录处理 / 命名规范 / 禁用字段 / 例外处理</span><span class="en">— duplicate handling / naming conventions / deprecated fields / exceptions</span></li>
+        <li><strong class="zh">历史数据导入执行</strong><strong class="en">Historical data import execution</strong> <span class="zh">— 通过 DT / DI-API 批量导入，含导入前后数据核对</span><span class="en">— bulk import via DT / DI-API with pre/post reconciliation</span></li>
+        <li><strong class="zh">期初余额导入</strong><strong class="en">Opening balance import</strong> <span class="zh">— AR / AP / 库存 / 科目余额核对，差异率要求 &lt;0.1%</span><span class="en">— AR / AP / stock / CoA balance reconciliation, variance threshold &lt;0.1%</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div>
+    <h2><span class="zh">不确定需要哪个服务包？</span><span class="en">Not sure which service package fits?</span></h2>
+    <p><span class="zh">预约 30 分钟免费评估，我们会根据您的版本、行业、现有问题与预算，给出具体的服务组合建议和报价范围。</span><span class="en">Book a 30-minute free assessment. We'll recommend a specific service combination and indicative pricing based on your version, industry, current issues and budget.</span></p>
+  </div>
+  <div class="cta-btns">
+    <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Free Assessment →</span></a>
+    <a href="coresystems_about.html" class="btn-ghost"><span class="zh">了解我们</span><span class="en">About Us</span></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo"><div class="nav-logo-mark">CS</div><div class="nav-logo-text">CoreSystems<span style="color:var(--muted);font-size:12px;display:block">信息技术有限公司</span></div></div>
+      <p class="zh">SAP Business One 实施、运维、定制开发与集成服务商。</p>
+      <p class="en">SAP Business One implementation, support, custom development and integration partner.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4><span class="zh">快速导航</span><span class="en">Navigation</span></h4>
+        <a href="coresystems_about.html"><span class="zh">关于我们</span><span class="en">About</span></a>
+        <a href="coresystems_services.html"><span class="zh">服务总览</span><span class="en">Services</span></a>
+        <a href="coresystems_industries.html"><span class="zh">行业解决方案</span><span class="en">Industries</span></a>
+        <a href="coresystems_cases.html"><span class="zh">交付案例</span><span class="en">Cases</span></a>
+        <a href="coresystems_contact.html"><span class="zh">联系我们</span><span class="en">Contact</span></a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="zh">联系</span><span class="en">Contact</span></h4>
+        <p>tiger.chen@coresystems.cn</p>
+        <p>www.coresystems.cn</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CoreSystems 信息技术有限公司 · www.coresystems.cn</p>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--muted)">SAP Business One Partner</p>
+  </div>
+</footer>
+
+<script>
+function toggleLang(){
+  const html=document.documentElement;
+  html.dataset.lang=html.dataset.lang==='zh'?'en':'zh';
+}
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+// Highlight active tab on scroll
+const sections=['s01','s02','s03','s04','s05','s06','s07'];
+const tabs=document.querySelectorAll('.stab');
+window.addEventListener('scroll',()=>{
+  let current='s01';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-120)current=id;
+  });
+  tabs.forEach((t,i)=>{
+    t.classList.toggle('active',i===sections.indexOf(current));
+  });
+});
+</script>
+</body>
+</html>

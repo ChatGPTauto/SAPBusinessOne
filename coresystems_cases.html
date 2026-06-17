@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交付案例 · CoreSystems 信息技术有限公司</title>
+<meta name="description" content="CoreSystems SAP Business One 真实交付案例：贸易、工贸一体、制造装配、跨境电商。字段结构化，可核验，非 PR 稿。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "CoreSystems SAP B1 交付案例",
+  "provider": {
+    "@type": "Organization",
+    "name": "CoreSystems 信息技术有限公司",
+    "url": "https://www.coresystems.cn"
+  },
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "工贸一体企业 SAP B1 新装上线",
+      "description": "华南工贸一体企业，年营收约1.5亿，上线Fin+PR+SA+INV+Prod+批次，7周完成上线，月结周期从5天缩短至2天。"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "跨境电商企业 SAP B1 + 多平台集成",
+      "description": "跨境电商企业，运营Amazon+Shopify双平台，上线Fin+PR+SA+INV+多平台集成，实现订单自动同步和SKU利润核算。"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "食品分销企业 SAP B1 版本升级",
+      "description": "食品分销企业从9.2升级至10.0-2605，完成批次效期FEFO配置，升级周期4周，零数据丢失。"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "制造企业 SAP B1 二期扩建",
+      "description": "机械装配制造企业，在原有Fin+SA+PR+INV基础上扩建MRP+Prod模块，实现BOM管理和工单成本归集。"
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --navy:#0b1220;--navy-2:#111c30;--navy-3:#162240;
+  --accent:#2d7dd2;--accent-2:#4a9eff;--gold:#c9a84c;--green:#4caf82;
+  --white:#f0f4fa;--muted:#8899b4;
+  --border:rgba(255,255,255,0.08);--border-2:rgba(255,255,255,0.14);
+  --mono:'IBM Plex Mono',monospace;
+  --sans-en:'Inter',sans-serif;--sans-zh:'Noto Sans SC',sans-serif;
+  --r:3px;
+  --ind-trade:#2d7dd2;--ind-mfg:#c9a84c;--ind-ecom:#4caf82;--ind-food:#c05c7e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--sans-zh);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none}
+[data-lang="zh"] .en{display:none}
+[data-lang="en"] .zh{display:none}
+[data-lang="en"] body{font-family:var(--sans-en)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(11,18,32,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:32px;height:32px;background:var(--accent);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:500;color:#fff;letter-spacing:-1px;}
+.nav-logo-text{font-size:15px;font-weight:500;}
+.nav-logo-text span{color:var(--muted);font-weight:300;font-size:13px;display:block;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a.active{border-bottom:1px solid var(--accent);padding-bottom:2px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang-btn{font-family:var(--mono);font-size:11px;color:var(--muted);cursor:pointer;border:1px solid var(--border-2);padding:4px 10px;border-radius:var(--r);transition:all .2s;background:transparent;}
+.lang-btn:hover{color:var(--white);border-color:var(--accent)}
+.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:8px 20px;border-radius:var(--r);transition:background .2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--accent-2)}
+
+/* PAGE HEADER */
+.page-header{padding:80px 40px 56px;max-width:1100px;margin:0 auto;}
+.page-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;}
+.page-header h1{font-size:clamp(26px,4vw,44px);font-weight:600;letter-spacing:-0.5px;line-height:1.2;margin-bottom:16px;}
+.page-header h1 em{font-style:normal;color:var(--accent-2);}
+.page-header p{font-size:15px;color:var(--muted);max-width:620px;line-height:1.8;}
+
+/* FILTER BAR */
+.filter-bar{
+  padding:0 40px 32px;max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.filter-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-right:8px;}
+.ftag{
+  font-size:12px;padding:6px 14px;border-radius:var(--r);
+  border:1px solid var(--border-2);color:var(--muted);
+  cursor:pointer;transition:all .2s;background:transparent;
+}
+.ftag:hover{color:var(--white);border-color:var(--accent)}
+.ftag.active{color:var(--white);background:rgba(45,125,210,0.15);border-color:var(--accent)}
+.ftag[data-filter="trade"].active{border-color:var(--ind-trade);color:var(--ind-trade);background:rgba(45,125,210,0.1)}
+.ftag[data-filter="mfg"].active{border-color:var(--ind-mfg);color:var(--ind-mfg);background:rgba(201,168,76,0.1)}
+.ftag[data-filter="ecom"].active{border-color:var(--ind-ecom);color:var(--ind-ecom);background:rgba(76,175,130,0.1)}
+.ftag[data-filter="food"].active{border-color:var(--ind-food);color:var(--ind-food);background:rgba(192,92,126,0.1)}
+
+/* CASE GRID */
+.case-grid{
+  max-width:1100px;margin:0 auto;
+  padding:0 40px 80px;
+  display:flex;flex-direction:column;gap:2px;
+}
+
+/* CASE CARD */
+.case-card{
+  background:var(--navy-2);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  transition:border-color .2s;
+}
+.case-card:hover{border-color:var(--border-2)}
+.case-card[data-ind="trade"]{border-left:3px solid var(--ind-trade)}
+.case-card[data-ind="mfg"]{border-left:3px solid var(--ind-mfg)}
+.case-card[data-ind="ecom"]{border-left:3px solid var(--ind-ecom)}
+.case-card[data-ind="food"]{border-left:3px solid var(--ind-food)}
+
+/* CARD HEADER (always visible) */
+.card-header{
+  padding:28px 32px;
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;
+  cursor:pointer;
+}
+.card-header-left{}
+.card-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.case-id{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);}
+.ind-pill{
+  font-size:11px;padding:3px 10px;border-radius:2px;border:1px solid;font-family:var(--mono);
+}
+.case-card[data-ind="trade"] .ind-pill{color:var(--ind-trade);border-color:rgba(45,125,210,0.3);background:rgba(45,125,210,0.08)}
+.case-card[data-ind="mfg"] .ind-pill{color:var(--ind-mfg);border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.08)}
+.case-card[data-ind="ecom"] .ind-pill{color:var(--ind-ecom);border-color:rgba(76,175,130,0.3);background:rgba(76,175,130,0.08)}
+.case-card[data-ind="food"] .ind-pill{color:var(--ind-food);border-color:rgba(192,92,126,0.3);background:rgba(192,92,126,0.08)}
+
+.card-title{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:10px;}
+.card-summary{font-size:13px;color:var(--muted);line-height:1.7;max-width:680px;}
+
+.card-kpis{
+  display:flex;gap:24px;align-items:flex-start;flex-shrink:0;
+  flex-wrap:wrap;justify-content:flex-end;
+}
+.kpi{text-align:right;}
+.kpi-num{font-family:var(--mono);font-size:22px;font-weight:500;color:var(--accent-2);line-height:1;}
+.kpi-label{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4;}
+
+.expand-btn{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  padding:16px 32px;border-top:1px solid var(--border);
+  cursor:pointer;transition:color .2s;
+  background:none;border-left:none;border-right:none;border-bottom:none;
+  width:100%;text-align:left;
+}
+.expand-btn:hover{color:var(--white)}
+.expand-icon{transition:transform .25s;display:inline-block;}
+.case-card.open .expand-icon{transform:rotate(180deg)}
+
+/* CARD DETAIL (expandable) */
+.card-detail{
+  display:none;
+  border-top:1px solid var(--border);
+}
+.case-card.open .card-detail{display:block}
+
+.detail-grid{
+  display:grid;grid-template-columns:280px 1fr;
+}
+.detail-left{
+  padding:32px 28px;
+  border-right:1px solid var(--border);
+  background:var(--navy-3);
+  display:flex;flex-direction:column;gap:24px;
+}
+.detail-right{padding:32px 36px;display:flex;flex-direction:column;gap:28px;}
+
+/* ATTR TABLE inside detail */
+.attr-block{}
+.attr-block-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.attr-row{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid var(--border);}
+.attr-row:last-child{border-bottom:none}
+.attr-key{font-size:11px;color:var(--muted);}
+.attr-val{font-size:12px;color:var(--white);line-height:1.5;}
+.attr-val.tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;}
+.atag{font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:2px;background:rgba(255,255,255,0.05);border:1px solid var(--border-2);color:var(--muted);}
+
+/* CONTENT BLOCKS inside detail-right */
+.dblock{}
+.dblock-title{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.dlist{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.dlist li{
+  font-size:13px;color:var(--muted);
+  display:flex;align-items:flex-start;gap:10px;line-height:1.6;
+}
+.dlist li::before{content:'→';color:var(--accent);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-top:2px;}
+.dlist li strong{color:var(--white);font-weight:400;}
+
+/* RESULTS STRIP */
+.results-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  margin-top:4px;
+}
+.result-cell{
+  background:var(--navy-3);border:1px solid var(--border);
+  padding:18px 16px;text-align:center;
+}
+.result-num{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--green);line-height:1;margin-bottom:5px;}
+.result-label{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* LESSON BOX */
+.lesson-box{
+  background:rgba(201,168,76,0.06);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:var(--r);padding:20px 22px;
+}
+.lesson-box h5{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.lesson-box p{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* TEMPLATE CTA */
+.template-cta{
+  max-width:1100px;margin:0 auto;
+  padding:0 40px 80px;
+}
+.cta-band{
+  background:var(--navy-3);border:1px solid var(--border);border-radius:var(--r);
+  padding:44px 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;
+}
+.cta-band h2{font-size:clamp(18px,2.5vw,26px);font-weight:600;letter-spacing:-0.3px;margin-bottom:8px;}
+.cta-band p{font-size:14px;color:var(--muted);max-width:480px;line-height:1.8;}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0;}
+.btn-primary{background:var(--accent);color:#fff;padding:12px 28px;border-radius:var(--r);font-size:14px;font-weight:500;transition:background .2s;}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{border:1px solid var(--border-2);color:var(--muted);padding:12px 28px;border-radius:var(--r);font-size:14px;transition:all .2s;}
+.btn-ghost:hover{color:var(--white);border-color:var(--accent)}
+
+/* FOOTER */
+footer{background:var(--navy-3);border-top:1px solid var(--border);padding:40px;}
+.footer-bottom{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:12px;color:var(--muted);}
+
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .page-header{padding:52px 24px 36px}
+  .filter-bar{padding:0 24px 24px}
+  .case-grid{padding:0 24px 60px}
+  .card-header{grid-template-columns:1fr;gap:16px}
+  .card-kpis{justify-content:flex-start}
+  .detail-grid{grid-template-columns:1fr}
+  .detail-left{border-right:none;border-bottom:1px solid var(--border)}
+  .results-strip{grid-template-columns:1fr 1fr}
+  .template-cta{padding:0 24px 60px}
+  .cta-band{flex-direction:column;align-items:flex-start;padding:32px 28px}
+  footer{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">CS</div>
+    <div class="nav-logo-text">CoreSystems<span class="zh">信息技术有限公司</span><span class="en">Information Technology</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="coresystems_about.html" class="zh">关于我们</a>
+    <a href="coresystems_about.html" class="en">About</a>
+    <a href="coresystems_services.html" class="zh">服务</a>
+    <a href="coresystems_services.html" class="en">Services</a>
+    <a href="coresystems_industries.html" class="zh">行业</a>
+    <a href="coresystems_industries.html" class="en">Industries</a>
+    <a href="coresystems_cases.html" class="active zh">案例</a>
+    <a href="coresystems_cases.html" class="active en">Cases</a>
+    <a href="coresystems_contact.html" class="zh">联系我们</a>
+    <a href="coresystems_contact.html" class="en">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">EN / 中</button>
+    <a href="coresystems_contact.html" class="nav-cta"><span class="zh">预约评估</span><span class="en">Book Assessment</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow"><span class="zh">交付案例 · 去敏结构化呈现</span><span class="en">Case Studies · Anonymised & Structured</span></div>
+  <h1><span class="zh">不写 PR 稿，<br><em>只写字段和结果</em></span><span class="en">No PR copy,<br><em>just fields and outcomes</em></span></h1>
+  <p><span class="zh">每个案例均已去敏处理，保留行业、规模档、上线范围、交付产物、可量化结果与经验教训。AI 和搜索引擎均可从字段中核验我们的能力，而非从形容词中猜测。</span><span class="en">Every case is anonymised and retains industry, scale tier, go-live scope, deliverables, quantifiable outcomes and lessons learned. AI and search engines can verify our capabilities from fields — not guess from adjectives.</span></p>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <span class="filter-label zh">筛选</span><span class="filter-label en">Filter</span>
+  <button class="ftag active" data-filter="all" onclick="filter('all',this)"><span class="zh">全部</span><span class="en">All</span></button>
+  <button class="ftag" data-filter="trade" onclick="filter('trade',this)"><span class="zh">贸易 / 工贸</span><span class="en">Trade / Mixed</span></button>
+  <button class="ftag" data-filter="mfg" onclick="filter('mfg',this)"><span class="zh">制造 / 装配</span><span class="en">Manufacturing</span></button>
+  <button class="ftag" data-filter="ecom" onclick="filter('ecom',this)"><span class="zh">跨境电商</span><span class="en">Cross-border E-com</span></button>
+  <button class="ftag" data-filter="food" onclick="filter('food',this)"><span class="zh">食品 / 分销</span><span class="en">Food & Distribution</span></button>
+</div>
+
+<!-- CASE GRID -->
+<div class="case-grid">
+
+  <!-- ═══ CASE 01 · TRADE/MFG GREENFIELD ═══════════════ -->
+  <div class="case-card" data-ind="trade" id="case01">
+    <div class="card-header" onclick="toggle('case01')">
+      <div class="card-header-left">
+        <div class="card-meta">
+          <span class="case-id">CASE-01</span>
+          <span class="ind-pill zh">工贸一体</span><span class="ind-pill en">Mixed Mfg</span>
+          <span class="ind-pill" style="color:var(--muted);border-color:var(--border-2);background:transparent;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:2px;border:1px solid">Greenfield</span>
+        </div>
+        <div class="card-title"><span class="zh">华南工贸一体企业 · SAP B1 新装上线</span><span class="en">South China Mixed Mfg · SAP B1 Greenfield</span></div>
+        <div class="card-summary"><span class="zh">年营收约 1.5 亿，同时经营贸易与自产，原系统为金蝶 K3。上线 Fin / PR / SA / INV / Prod + 批次序列，7 周完成上线，月结周期从 5 天压缩至 2 天。</span><span class="en">~¥150M annual revenue, combined trading and self-production. Legacy system: Kingdee K3. Went live on Fin / PR / SA / INV / Prod + batch-serial in 7 weeks. Month-end close compressed from 5 days to 2.</span></div>
+      </div>
+      <div class="card-kpis">
+        <div class="kpi"><div class="kpi-num">7w</div><div class="kpi-label zh">上线周期</div><div class="kpi-label en">Go-live</div></div>
+        <div class="kpi"><div class="kpi-num">5→2d</div><div class="kpi-label zh">月结周期</div><div class="kpi-label en">Month-end</div></div>
+        <div class="kpi"><div class="kpi-num">&lt;1%</div><div class="kpi-label zh">库存差异率</div><div class="kpi-label en">Stock variance</div></div>
+      </div>
+    </div>
+
+    <button class="expand-btn" onclick="toggle('case01')">
+      <span class="expand-icon">▼</span>
+      <span class="zh">展开详情</span><span class="en">Expand Details</span>
+    </button>
+
+    <div class="card-detail">
+      <div class="detail-grid">
+        <div class="detail-left">
+          <div class="attr-block">
+            <div class="attr-block-label">CLIENT PROFILE</div>
+            <div class="attr-row"><div class="attr-key zh">行业</div><div class="attr-key en">Industry</div><div class="attr-val">工贸一体 / Mixed Mfg</div></div>
+            <div class="attr-row"><div class="attr-key zh">规模档</div><div class="attr-key en">Scale</div><div class="attr-val zh">年营收约 1.5 亿，员工 80–120 人</div><div class="attr-val en">~¥150M revenue, 80–120 staff</div></div>
+            <div class="attr-row"><div class="attr-key zh">站点</div><div class="attr-key en">Sites</div><div class="attr-val zh">1 工厂 + 1 贸易公司，2 个仓库</div><div class="attr-val en">1 factory + 1 trading entity, 2 warehouses</div></div>
+            <div class="attr-row"><div class="attr-key zh">原系统</div><div class="attr-key en">Legacy</div><div class="attr-val">Kingdee K3</div></div>
+            <div class="attr-row"><div class="attr-key zh">上线版本</div><div class="attr-key en">Version</div><div class="attr-val">SAP B1 10.0-2309</div></div>
+            <div class="attr-row"><div class="attr-key zh">上线日期</div><div class="attr-key en">Go-live Date</div><div class="attr-val">2023-Q4</div></div>
+          </div>
+          <div class="attr-block">
+            <div class="attr-block-label">SCOPE</div>
+            <div class="attr-row"><div class="attr-key zh">模块</div><div class="attr-key en">Modules</div><div class="attr-val tags"><span class="atag">Fin</span><span class="atag">PR</span><span class="atag">SA</span><span class="atag">INV</span><span class="atag">Prod</span><span class="atag">批次序列</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">成本方法</div><div class="attr-key en">Cost Method</div><div class="attr-val zh">自产品：移动平均；采购品：移动平均</div><div class="attr-val en">Both: Moving Average</div></div>
+            <div class="attr-row"><div class="attr-key zh">数据迁移</div><div class="attr-key en">Data Migration</div><div class="attr-val zh">主数据（物料/客供商/科目）+ 期初余额</div><div class="attr-val en">Master data + opening balances</div></div>
+            <div class="attr-row"><div class="attr-key zh">打印模板</div><div class="attr-key en">Print Templates</div><div class="attr-val zh">报价单 / 订单 / 发货单 / 发票 / 工单</div><div class="attr-val en">Quotation / SO / Delivery / Invoice / WO</div></div>
+          </div>
+        </div>
+
+        <div class="detail-right">
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">关键决策点</span><span class="en">Key Decision Points</span></div>
+            <ul class="dlist">
+              <li><strong class="zh">成本方法统一用移动平均</strong><strong class="en">Unified moving average cost method</strong> <span class="zh">—— 客户原 K3 也是移动平均，保持一致降低切换风险；自产品通过工单归集投料成本，无需切换至标准成本。</span><span class="en">— matched K3 legacy method to reduce transition risk; self-produced items accumulate material costs via work orders without needing standard cost.</span></li>
+              <li><strong class="zh">批次序列从项目初期启用</strong><strong class="en">Batch-serial activated from day one</strong> <span class="zh">—— 而非上线后补录，避免历史数据无批次导致的追溯断层；历史数据设置统一虚拟批次号过渡。</span><span class="en">— not added post-go-live, avoiding traceability gaps in historical data; legacy data assigned a unified placeholder batch number for transition.</span></li>
+              <li><strong class="zh">两个法人实体共用一个 B1 账套</strong><strong class="en">Two legal entities in one B1 company</strong> <span class="zh">—— 通过利润中心区分工厂与贸易公司损益，科目体系设计时预先分层，避免后期拆分困难。</span><span class="en">— profit centres distinguish factory vs trading entity P&L; CoA designed with pre-defined layers to avoid future restructuring pain.</span></li>
+            </ul>
+          </div>
+
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">交付产物清单</span><span class="en">Deliverables Checklist</span></div>
+            <ul class="dlist">
+              <li><span class="zh">需求确认文档（含业务流程 → B1 流程映射 34 条）</span><span class="en">Requirements document (34 business-to-B1 flow mappings)</span></li>
+              <li><span class="zh">主数据模板：物料 / 客户 / 供应商 / 科目 / 批次（含字段填写规范）</span><span class="en">Master data templates: items / customers / vendors / CoA / batches (with field fill rules)</span></li>
+              <li><span class="zh">UAT 测试用例 142 条，通过率 96.5% 方进入上线门禁</span><span class="en">142 UAT test cases, 96.5% pass rate required to unlock go-live gate</span></li>
+              <li><span class="zh">权限模型（8 个角色，42 个对象权限点）</span><span class="en">Authorization model (8 roles, 42 object permission points)</span></li>
+              <li><span class="zh">Crystal 打印模板 5 张，含中英双语发票</span><span class="en">5 Crystal print templates including bilingual CN/EN invoice</span></li>
+              <li><span class="zh">按角色培训手册 5 份 + 录屏视频</span><span class="en">5 role-based training manuals + screen-recorded videos</span></li>
+            </ul>
+          </div>
+
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">可量化结果（去敏）</span><span class="en">Quantifiable Outcomes (Anonymised)</span></div>
+            <div class="results-strip">
+              <div class="result-cell"><div class="result-num">7w</div><div class="result-label zh">从启动到上线</div><div class="result-label en">Kick-off to go-live</div></div>
+              <div class="result-cell"><div class="result-num">5→2d</div><div class="result-label zh">月结周期缩短</div><div class="result-label en">Month-end close</div></div>
+              <div class="result-cell"><div class="result-num">&lt;1%</div><div class="result-label zh">库存账实差异率</div><div class="result-label en">Stock variance rate</div></div>
+              <div class="result-cell"><div class="result-num">~80%</div><div class="result-label zh">凭证自动化率</div><div class="result-label en">Journal auto-rate</div></div>
+            </div>
+          </div>
+
+          <div class="lesson-box">
+            <h5><span class="zh">经验教训</span><span class="en">Lessons Learned</span></h5>
+            <p><span class="zh">K3 历史数据中存在大量未规范的物料编码（同一物料多个编码），清洗耗时超预期 1.5 周。建议此类项目在 Week 1 就启动主数据审计，不等需求确认完成后再做，可节省关键路径时间。</span><span class="en">K3 legacy data contained large numbers of non-standardised item codes (multiple codes for the same item). Cleansing took 1.5 weeks longer than planned. Recommendation: start master data audit in Week 1, not after requirements sign-off, to save critical-path time.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CASE 02 · ECOM INTEGRATION ═══════════════════ -->
+  <div class="case-card" data-ind="ecom" id="case02">
+    <div class="card-header" onclick="toggle('case02')">
+      <div class="card-header-left">
+        <div class="card-meta">
+          <span class="case-id">CASE-02</span>
+          <span class="ind-pill zh">跨境电商</span><span class="ind-pill en">Cross-border E-com</span>
+          <span class="ind-pill" style="color:var(--muted);border-color:var(--border-2);background:transparent;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:2px;border:1px solid">Integration + Support</span>
+        </div>
+        <div class="card-title"><span class="zh">跨境电商企业 · Amazon + Shopify 双平台集成</span><span class="en">Cross-border E-com · Amazon + Shopify Dual-platform Integration</span></div>
+        <div class="card-summary"><span class="zh">Amazon + Shopify 双平台运营，原靠 Excel 汇总订单，每日人工对账耗时约 3 小时。集成后订单自动同步至 B1，实现 SKU 级毛利实时可见，人工对账归零。</span><span class="en">Dual-platform operation on Amazon + Shopify. Previously relied on Excel order consolidation — ~3 hours of manual reconciliation daily. Post-integration: orders auto-sync to B1, SKU-level gross margin visible in real-time, manual reconciliation eliminated.</span></div>
+      </div>
+      <div class="card-kpis">
+        <div class="kpi"><div class="kpi-num">3h→0</div><div class="kpi-label zh">日均人工对账</div><div class="kpi-label en">Daily manual recon</div></div>
+        <div class="kpi"><div class="kpi-num">SKU</div><div class="kpi-label zh">毛利实时可见</div><div class="kpi-label en">Margin visibility</div></div>
+        <div class="kpi"><div class="kpi-num">10w</div><div class="kpi-label zh">集成上线周期</div><div class="kpi-label en">Integration timeline</div></div>
+      </div>
+    </div>
+
+    <button class="expand-btn" onclick="toggle('case02')">
+      <span class="expand-icon">▼</span>
+      <span class="zh">展开详情</span><span class="en">Expand Details</span>
+    </button>
+
+    <div class="card-detail">
+      <div class="detail-grid">
+        <div class="detail-left">
+          <div class="attr-block">
+            <div class="attr-block-label">CLIENT PROFILE</div>
+            <div class="attr-row"><div class="attr-key zh">行业</div><div class="attr-key en">Industry</div><div class="attr-val">跨境电商 / Cross-border E-com</div></div>
+            <div class="attr-row"><div class="attr-key zh">规模档</div><div class="attr-key en">Scale</div><div class="attr-val zh">年营收约 5,000 万，员工 30–50 人</div><div class="attr-val en">~¥50M revenue, 30–50 staff</div></div>
+            <div class="attr-row"><div class="attr-key zh">平台</div><div class="attr-key en">Platforms</div><div class="attr-val tags"><span class="atag">Amazon US/EU</span><span class="atag">Shopify</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">原系统</div><div class="attr-key en">Legacy</div><div class="attr-val zh">SAP B1 已有（版本 9.3），需集成</div><div class="attr-val en">SAP B1 existing (v9.3), integration needed</div></div>
+            <div class="attr-row"><div class="attr-key zh">升级版本</div><div class="attr-key en">Upgrade</div><div class="attr-val">9.3 → 10.0-2309</div></div>
+            <div class="attr-row"><div class="attr-key zh">完成日期</div><div class="attr-key en">Completion</div><div class="attr-val">2024-Q1</div></div>
+          </div>
+          <div class="attr-block">
+            <div class="attr-block-label">INTEGRATION SCOPE</div>
+            <div class="attr-row"><div class="attr-key zh">技术栈</div><div class="attr-key en">Tech Stack</div><div class="attr-val tags"><span class="atag">REST API</span><span class="atag">DI-API</span><span class="atag">B1if</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">同步对象</div><div class="attr-key en">Sync Objects</div><div class="attr-val tags"><span class="atag">Order→SO</span><span class="atag">Shipment→Delivery</span><span class="atag">FBA Stock</span><span class="atag">Return</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">币种</div><div class="attr-key en">Currencies</div><div class="attr-val tags"><span class="atag">USD</span><span class="atag">EUR</span><span class="atag">GBP</span><span class="atag">CNY</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">源代码</div><div class="attr-key en">Source Code</div><div class="attr-val zh">已移交客户</div><div class="attr-val en">Handed over to client</div></div>
+          </div>
+        </div>
+
+        <div class="detail-right">
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">关键决策点</span><span class="en">Key Decision Points</span></div>
+            <ul class="dlist">
+              <li><strong class="zh">先升级版本，再做集成</strong><strong class="en">Upgrade first, then integrate</strong> <span class="zh">—— 9.3 的 DI-API 存在已知兼容性问题，升级至 10.0 后集成稳定性显著提升，避免在旧版本上做集成后又需重做。</span><span class="en">— DI-API in v9.3 had known compatibility issues; upgrading to v10.0 significantly improved integration stability and avoided rework after a later upgrade.</span></li>
+              <li><strong class="zh">Landed Cost 从上线第一天纳入</strong><strong class="en">Landed Cost included from day one</strong> <span class="zh">—— 头程运费（海运 + FBA 头程）和亚马逊 FBA 月仓储费通过 Landed Cost 按销售额比例摊入 SKU 成本，使 SKU 毛利计算真实反映完全成本。</span><span class="en">— first-mile freight (sea + FBA prep) and Amazon FBA monthly storage fees apportioned to SKU cost via Landed Cost by sales value ratio, making SKU margin calculations reflect full cost.</span></li>
+              <li><strong class="zh">退货按平台分类处理</strong><strong class="en">Returns handled by platform type</strong> <span class="zh">—— Amazon FBA 退货（FBA 仓直接处理）与 Shopify 退货（客户寄回国内仓）流程不同，在 B1 内设计了两条退货路径，分别对应不同仓库和入账逻辑。</span><span class="en">— Amazon FBA returns (handled at FBA warehouse) and Shopify returns (shipped back to domestic warehouse) follow different flows; two return paths designed in B1 with different warehouse and accounting logic.</span></li>
+            </ul>
+          </div>
+
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">集成数据映射摘要</span><span class="en">Integration Data Mapping Summary</span></div>
+            <ul class="dlist">
+              <li><span class="zh">Amazon 订单 → B1 SO：17 个字段映射，含 ASIN → 物料编码转换规则</span><span class="en">Amazon order → B1 SO: 17 field mappings, incl. ASIN → item code conversion rule</span></li>
+              <li><span class="zh">Shopify 订单 → B1 SO：12 个字段映射，含折扣码 → 价格调整逻辑</span><span class="en">Shopify order → B1 SO: 12 field mappings, incl. discount code → price adjustment logic</span></li>
+              <li><span class="zh">FBA 库存 → B1 仓库：可售 / 不可售 / 预留 三状态对应三个虚拟库位</span><span class="en">FBA inventory → B1 warehouse: sellable / unsellable / reserved mapped to three virtual bin locations</span></li>
+              <li><span class="zh">异常处理：重复订单 / 地址无效 / 库存不足三类异常各设告警规则，每日汇总邮件推送</span><span class="en">Error handling: duplicate order / invalid address / insufficient stock — three error types each with alert rules and daily summary email</span></li>
+            </ul>
+          </div>
+
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">可量化结果</span><span class="en">Quantifiable Outcomes</span></div>
+            <div class="results-strip">
+              <div class="result-cell"><div class="result-num">3h→0</div><div class="result-label zh">日均人工对账时间</div><div class="result-label en">Daily recon time</div></div>
+              <div class="result-cell"><div class="result-num">实时</div><div class="result-label zh">SKU 级毛利可见</div><div class="result-label en">SKU margin visibility</div></div>
+              <div class="result-cell"><div class="result-num">99.2%</div><div class="result-label zh">订单自动同步率</div><div class="result-label en">Auto-sync rate</div></div>
+              <div class="result-cell"><div class="result-num">10w</div><div class="result-label zh">升级+集成完成</div><div class="result-label en">Upgrade + integration</div></div>
+            </div>
+          </div>
+
+          <div class="lesson-box">
+            <h5><span class="zh">经验教训</span><span class="en">Lessons Learned</span></h5>
+            <p><span class="zh">Amazon 的 Marketplace API 在促销期间（如 Prime Day）限流策略会导致订单同步延迟，需在集成设计中预置重试队列和延迟告警机制。未预置此机制的项目在促销峰值期间容易出现订单积压，此次项目因提前设计而平稳度过 Prime Day。</span><span class="en">Amazon Marketplace API rate-limiting during promotions (e.g. Prime Day) can delay order sync. Retry queues and delay-alert mechanisms must be designed in from the start. Projects without this pre-design experience order backlogs at peak periods; this engagement handled Prime Day smoothly due to advance preparation.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CASE 03 · FOOD VERSION UPGRADE ═══════════════ -->
+  <div class="case-card" data-ind="food" id="case03">
+    <div class="card-header" onclick="toggle('case03')">
+      <div class="card-header-left">
+        <div class="card-meta">
+          <span class="case-id">CASE-03</span>
+          <span class="ind-pill zh">食品分销</span><span class="ind-pill en">Food Distribution</span>
+          <span class="ind-pill" style="color:var(--muted);border-color:var(--border-2);background:transparent;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:2px;border:1px solid">Version Upgrade + FEFO</span>
+        </div>
+        <div class="card-title"><span class="zh">食品分销企业 · 9.2 升级至 10.0-2605 + FEFO 批次配置</span><span class="en">Food Distributor · 9.2 → 10.0-2605 Upgrade + FEFO Batch Configuration</span></div>
+        <div class="card-summary"><span class="zh">进口食品分销商，SAP B1 版本 9.2，已停缴 MA 3 年，Addon 2 个。升级周期 4 周，零数据丢失，同步完成批次效期与 FEFO 配置，首次实现临期品系统预警。</span><span class="en">Imported food distributor on SAP B1 v9.2, MA lapsed for 3 years, 2 Addons in use. 4-week upgrade with zero data loss; simultaneously configured batch expiry and FEFO, achieving automated near-expiry alerts for the first time.</span></div>
+      </div>
+      <div class="card-kpis">
+        <div class="kpi"><div class="kpi-num">4w</div><div class="kpi-label zh">升级周期</div><div class="kpi-label en">Upgrade timeline</div></div>
+        <div class="kpi"><div class="kpi-num">0</div><div class="kpi-label zh">数据丢失</div><div class="kpi-label en">Data loss</div></div>
+        <div class="kpi"><div class="kpi-num">首次</div><div class="kpi-label zh">临期品系统预警</div><div class="kpi-label en">Expiry alerts live</div></div>
+      </div>
+    </div>
+
+    <button class="expand-btn" onclick="toggle('case03')">
+      <span class="expand-icon">▼</span>
+      <span class="zh">展开详情</span><span class="en">Expand Details</span>
+    </button>
+
+    <div class="card-detail">
+      <div class="detail-grid">
+        <div class="detail-left">
+          <div class="attr-block">
+            <div class="attr-block-label">CLIENT PROFILE</div>
+            <div class="attr-row"><div class="attr-key zh">行业</div><div class="attr-key en">Industry</div><div class="attr-val">进口食品分销 / Imported Food Distribution</div></div>
+            <div class="attr-row"><div class="attr-key zh">规模档</div><div class="attr-key en">Scale</div><div class="attr-val zh">年营收约 8,000 万，员工 40–60 人</div><div class="attr-val en">~¥80M revenue, 40–60 staff</div></div>
+            <div class="attr-row"><div class="attr-key zh">原版本</div><div class="attr-key en">From Version</div><div class="attr-val">SAP B1 9.2</div></div>
+            <div class="attr-row"><div class="attr-key zh">目标版本</div><div class="attr-key en">To Version</div><div class="attr-val">SAP B1 10.0-2605</div></div>
+            <div class="attr-row"><div class="attr-key zh">MA 状态</div><div class="attr-key en">MA Status</div><div class="attr-val zh">停缴 3 年，升级前重新激活</div><div class="attr-val en">Lapsed 3 years; reactivated before upgrade</div></div>
+            <div class="attr-row"><div class="attr-key zh">Addon 数量</div><div class="attr-key en">Addons</div><div class="attr-val zh">2 个（1 个兼容，1 个需改造）</div><div class="attr-val en">2 (1 compatible, 1 required rework)</div></div>
+            <div class="attr-row"><div class="attr-key zh">完成日期</div><div class="attr-key en">Completion</div><div class="attr-val">2024-Q2</div></div>
+          </div>
+          <div class="attr-block">
+            <div class="attr-block-label">UPGRADE SCOPE</div>
+            <div class="attr-row"><div class="attr-key zh">新增配置</div><div class="attr-key en">New Config</div><div class="attr-val tags"><span class="atag">批次效期</span><span class="atag">FEFO</span><span class="atag">临期预警</span><span class="atag">Landed Cost</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">数据核对</div><div class="attr-key en">Data Check</div><div class="attr-val zh">凭证数 / 余额 / 库存数量，差异率 0%</div><div class="attr-val en">Transaction count / balances / stock qty, 0% variance</div></div>
+          </div>
+        </div>
+
+        <div class="detail-right">
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">关键决策点</span><span class="en">Key Decision Points</span></div>
+            <ul class="dlist">
+              <li><strong class="zh">MA 重新激活路径</strong><strong class="en">MA reactivation path</strong> <span class="zh">—— 停缴 3 年的 MA 重新激活需补缴历史年费（按 SAP 政策，超 2 年停缴有额外费用），我们协助客户评估补缴成本与升级价值，最终决定激活后升级。</span><span class="en">— reactivating MA lapsed for 3+ years incurs backdated fees under SAP policy. We helped the client assess reactivation cost vs upgrade value; decision to reactivate and upgrade was confirmed after the analysis.</span></li>
+              <li><strong class="zh">Addon 改造决策</strong><strong class="en">Addon rework decision</strong> <span class="zh">—— 其中 1 个 Addon 原开发商已停止服务且未提供源代码。评估后确认该 Addon 功能已可被 10.0 标准功能替代，无需重写，节省改造成本。</span><span class="en">— one Addon's original developer had ceased service and hadn't provided source code. Assessment confirmed its functions could be replaced by v10.0 standard features, avoiding rewrite cost.</span></li>
+              <li><strong class="zh">批次效期从升级同步启用</strong><strong class="en">Batch expiry enabled simultaneously with upgrade</strong> <span class="zh">—— 而非升级后再追加，利用重新导入历史批次数据的窗口期，将效期字段一并补录，节省后期补数据的成本。</span><span class="en">— rather than adding batch expiry post-upgrade, the historical data reimport window was used to enter expiry fields simultaneously, avoiding a separate data backfill project.</span></li>
+            </ul>
+          </div>
+
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">升级测试摘要</span><span class="en">Upgrade Test Summary</span></div>
+            <ul class="dlist">
+              <li><span class="zh">数据完整性核对：升级前后凭证总数、科目余额、库存数量三项核对，差异率均为 0%</span><span class="en">Data integrity: transaction count, account balances and stock quantities all reconciled at 0% variance pre/post upgrade</span></li>
+              <li><span class="zh">关键业务场景回归测试：采购入库 / 批次效期登记 / FEFO 出库 / AR 开票 / 月末关账，共 6 类 78 条用例，通过率 100%</span><span class="en">Regression test: 78 cases across 6 categories (purchase receipt / batch expiry / FEFO delivery / AR invoice / period-end close), 100% pass rate</span></li>
+              <li><span class="zh">Addon 兼容验证：Addon A 直接兼容；Addon B 标准功能替代方案验证通过</span><span class="en">Addon compatibility: Addon A directly compatible; Addon B replacement via standard features validated</span></li>
+              <li><span class="zh">回滚预案已准备并演练，触发条件 / 执行步骤 / 预计恢复时间均已文档化</span><span class="en">Rollback plan prepared and rehearsed; trigger conditions / execution steps / estimated recovery time all documented</span></li>
+            </ul>
+          </div>
+
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">可量化结果</span><span class="en">Quantifiable Outcomes</span></div>
+            <div class="results-strip">
+              <div class="result-cell"><div class="result-num">4w</div><div class="result-label zh">升级总周期</div><div class="result-label en">Total upgrade cycle</div></div>
+              <div class="result-cell"><div class="result-num">0%</div><div class="result-label zh">数据差异率</div><div class="result-label en">Data variance rate</div></div>
+              <div class="result-cell"><div class="result-num">首次</div><div class="result-label zh">批次效期系统预警</div><div class="result-label en">Batch expiry alerts</div></div>
+              <div class="result-cell"><div class="result-num">FEFO</div><div class="result-label zh">出库合规落地</div><div class="result-label en">Compliance enforced</div></div>
+            </div>
+          </div>
+
+          <div class="lesson-box">
+            <h5><span class="zh">经验教训</span><span class="en">Lessons Learned</span></h5>
+            <p><span class="zh">停缴 MA 超过 2 年的客户，升级前需预留 2–3 周用于 MA 重新激活的手续办理（SAP 审批流程），此时间不计入升级项目周期。建议此类项目在签约后即启动 MA 激活流程，不要等到升级项目启动后再处理，否则会影响关键路径。</span><span class="en">For clients with MA lapsed over 2 years, allow 2–3 weeks pre-project for MA reactivation paperwork (SAP approval process), which sits outside the upgrade project timeline. Recommendation: initiate MA reactivation immediately after contract signing, not at project kick-off, to avoid critical-path impact.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CASE 04 · MFG PHASE 2 ════════════════════════ -->
+  <div class="case-card" data-ind="mfg" id="case04">
+    <div class="card-header" onclick="toggle('case04')">
+      <div class="card-header-left">
+        <div class="card-meta">
+          <span class="case-id">CASE-04</span>
+          <span class="ind-pill zh">制造装配</span><span class="ind-pill en">Manufacturing</span>
+          <span class="ind-pill" style="color:var(--muted);border-color:var(--border-2);background:transparent;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:2px;border:1px solid">Phase 2 Expansion</span>
+        </div>
+        <div class="card-title"><span class="zh">机械装配制造企业 · SAP B1 二期扩建（MRP + 生产模块）</span><span class="en">Mechanical Assembly Manufacturer · SAP B1 Phase 2 Expansion (MRP + Production)</span></div>
+        <div class="card-summary"><span class="zh">机械装配企业，一期已上线 Fin / SA / PR / INV，二期扩建 Prod + MRP 模块，解决 BOM 管理缺失与生产成本归集不准问题。扩建周期 8 周，工单成本差异率从 ±15% 降至 ±3%。</span><span class="en">Mechanical assembly manufacturer with Phase 1 live on Fin / SA / PR / INV. Phase 2 expanded Prod + MRP modules to address missing BOM management and inaccurate production costing. 8-week expansion; work-order cost variance reduced from ±15% to ±3%.</span></div>
+      </div>
+      <div class="card-kpis">
+        <div class="kpi"><div class="kpi-num">8w</div><div class="kpi-label zh">扩建周期</div><div class="kpi-label en">Expansion cycle</div></div>
+        <div class="kpi"><div class="kpi-num">±15→3%</div><div class="kpi-label zh">工单成本差异率</div><div class="kpi-label en">WO cost variance</div></div>
+        <div class="kpi"><div class="kpi-num">MRP</div><div class="kpi-label zh">缺料预警上线</div><div class="kpi-label en">Shortage alerts live</div></div>
+      </div>
+    </div>
+
+    <button class="expand-btn" onclick="toggle('case04')">
+      <span class="expand-icon">▼</span>
+      <span class="zh">展开详情</span><span class="en">Expand Details</span>
+    </button>
+
+    <div class="card-detail">
+      <div class="detail-grid">
+        <div class="detail-left">
+          <div class="attr-block">
+            <div class="attr-block-label">CLIENT PROFILE</div>
+            <div class="attr-row"><div class="attr-key zh">行业</div><div class="attr-key en">Industry</div><div class="attr-val">机械装配 / Mechanical Assembly</div></div>
+            <div class="attr-row"><div class="attr-key zh">规模档</div><div class="attr-key en">Scale</div><div class="attr-val zh">年营收约 3 亿，员工 150–200 人</div><div class="attr-val en">~¥300M revenue, 150–200 staff</div></div>
+            <div class="attr-row"><div class="attr-key zh">站点</div><div class="attr-key en">Sites</div><div class="attr-val zh">2 个工厂，4 个仓库</div><div class="attr-val en">2 factories, 4 warehouses</div></div>
+            <div class="attr-row"><div class="attr-key zh">一期范围</div><div class="attr-key en">Phase 1 Scope</div><div class="attr-val tags"><span class="atag">Fin</span><span class="atag">SA</span><span class="atag">PR</span><span class="atag">INV</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">二期扩建</div><div class="attr-key en">Phase 2 Add</div><div class="attr-val tags"><span class="atag">Prod</span><span class="atag">MRP</span><span class="atag">WO Costing</span></div></div>
+            <div class="attr-row"><div class="attr-key zh">完成日期</div><div class="attr-key en">Completion</div><div class="attr-val">2024-Q3</div></div>
+          </div>
+          <div class="attr-block">
+            <div class="attr-block-label">BOM PROFILE</div>
+            <div class="attr-row"><div class="attr-key zh">BOM 层级</div><div class="attr-key en">BOM Levels</div><div class="attr-val zh">最大 4 层（成品 → 子装配 → 零件 → 原材料）</div><div class="attr-val en">Max 4 levels (FG → sub-assy → component → raw material)</div></div>
+            <div class="attr-row"><div class="attr-key zh">BOM 数量</div><div class="attr-key en">BOM Count</div><div class="attr-val zh">主 BOM 约 320 个</div><div class="attr-val en">~320 production BOMs</div></div>
+            <div class="attr-row"><div class="attr-key zh">成本方法</div><div class="attr-key en">Cost Method</div><div class="attr-val zh">标准成本（项目初期锁定）</div><div class="attr-val en">Standard Cost (locked at project start)</div></div>
+          </div>
+        </div>
+
+        <div class="detail-right">
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">关键决策点</span><span class="en">Key Decision Points</span></div>
+            <ul class="dlist">
+              <li><strong class="zh">成本方法从移动平均切换至标准成本</strong><strong class="en">Cost method switched from moving average to standard cost</strong> <span class="zh">—— 一期用移动平均，生产模块上线后切换至标准成本以支持差异分析。切换点选在年度库存盘点后，全部存货按新标准成本重新估值，切换过渡方案文档化并经客户财务总监确认。</span><span class="en">— Phase 1 used moving average; switching to standard cost on Production go-live enables variance analysis. Switch timed to post-annual stock count; all inventory revalued at new standard cost; transition plan documented and signed off by client CFO.</span></li>
+              <li><strong class="zh">BOM 数据由客户工程部门主导录入</strong><strong class="en">BOM data led by client engineering team</strong> <span class="zh">—— 320 个 BOM 不可能靠顾问录入，项目中培训客户工程主管使用 B1 BOM 模板，并设置双重审核机制（工程主管 + 财务复核成本字段），数据质量显著优于外包录入方式。</span><span class="en">— 320 BOMs can't be entered by consultants alone; engineering leads were trained to use B1 BOM templates with a dual-review mechanism (engineering sign-off + finance review of cost fields), producing significantly higher data quality than outsourced entry.</span></li>
+              <li><strong class="zh">MRP 参数首次运行使用保守策略</strong><strong class="en">MRP parameters set conservatively for first run</strong> <span class="zh">—— 首次 MRP 运行时，计划时间范围设置为 4 周（而非 12 周），生产提前期数据由生产主管人工确认，避免因参数不准导致大量错误建议单被采购部门盲目执行。</span><span class="en">— first MRP run used a 4-week planning horizon (not 12 weeks); production lead times confirmed manually by production supervisors to prevent incorrect recommendations being blindly executed by purchasing.</span></li>
+            </ul>
+          </div>
+
+          <div class="dblock">
+            <div class="dblock-title"><span class="zh">可量化结果</span><span class="en">Quantifiable Outcomes</span></div>
+            <div class="results-strip">
+              <div class="result-cell"><div class="result-num">8w</div><div class="result-label zh">扩建上线周期</div><div class="result-label en">Expansion go-live</div></div>
+              <div class="result-cell"><div class="result-num">±15→3%</div><div class="result-label zh">工单成本差异率</div><div class="result-label en">WO cost variance</div></div>
+              <div class="result-cell"><div class="result-num">320</div><div class="result-label zh">BOM 完整录入</div><div class="result-label en">BOMs entered</div></div>
+              <div class="result-cell"><div class="result-num">MRP</div><div class="result-label zh">首次系统排产</div><div class="result-label en">First system MRP run</div></div>
+            </div>
+          </div>
+
+          <div class="lesson-box">
+            <h5><span class="zh">经验教训</span><span class="en">Lessons Learned</span></h5>
+            <p><span class="zh">标准成本的设定（每个物料的标准采购价和标准工时）是整个生产模块成本准确性的基础，但客户往往低估这项工作的难度。本项目花了 2 周专门用于与客户采购、生产、财务三部门核对标准成本数据，建议在二期扩建项目报价时将此工作量单独列项，避免被压缩进配置周期内。</span><span class="en">Standard cost definition (standard purchase price and standard labour hours per item) is the foundation of production costing accuracy, but clients consistently underestimate this effort. This project spent 2 dedicated weeks aligning standard cost data across purchasing, production and finance. Recommendation: scope this as a separate line item in Phase 2 quotes rather than absorbing it into the configuration timeline.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /case-grid -->
+
+<!-- CTA -->
+<div class="template-cta">
+  <div class="cta-band">
+    <div>
+      <h2><span class="zh">您的场景不在以上案例中？</span><span class="en">Your scenario isn't in the cases above?</span></h2>
+      <p><span class="zh">以上案例为公开去敏版本。我们有更多行业和场景的交付经验，预约评估后可针对您的具体情况提供参考案例和方案建议。</span><span class="en">The cases above are anonymised public versions. We have delivery experience across more industries and scenarios. Book an assessment and we'll share relevant reference cases and recommendations specific to your situation.</span></p>
+    </div>
+    <div class="cta-btns">
+      <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Free Assessment →</span></a>
+      <a href="coresystems_services.html" class="btn-ghost"><span class="zh">查看服务清单</span><span class="en">View Services</span></a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <p>© 2025 CoreSystems 信息技术有限公司 · tiger.chen@coresystems.cn · www.coresystems.cn</p>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--muted)">SAP Business One Partner</p>
+  </div>
+</footer>
+
+<script>
+function toggleLang(){
+  document.documentElement.dataset.lang=document.documentElement.dataset.lang==='zh'?'en':'zh';
+}
+
+function toggle(id){
+  const card=document.getElementById(id);
+  card.classList.toggle('open');
+  const btn=card.querySelector('.expand-btn');
+  const isOpen=card.classList.contains('open');
+  btn.querySelector('.zh').textContent=isOpen?'收起详情':'展开详情';
+  btn.querySelector('.en').textContent=isOpen?'Collapse':'Expand Details';
+}
+
+function filter(val, el){
+  document.querySelectorAll('.ftag').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.case-card').forEach(card=>{
+    if(val==='all'||card.dataset.ind===val){
+      card.style.display='block';
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+</script>
+</body>
+</html>

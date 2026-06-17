@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行业解决方案 · CoreSystems 信息技术有限公司</title>
+<meta name="description" content="CoreSystems SAP Business One 行业解决方案：贸易/工贸一体、制造装配、跨境电商、食品分销。字段定义覆盖场景，而非形容词。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "SAP B1 适合贸易公司吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "适合。SAP B1 标准模块覆盖贸易公司核心需求：多币种采购/销售、客供商管理、库存实时核对、AR/AP 对账、外汇重估与损益自动计算。CoreSystems 有贸易行业完整交付案例。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SAP B1 能支持工贸一体（有生产又有销售）吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。SAP B1 的 Production 模块支持 BOM、工单、外协、投料与完工汇报。工贸一体企业通常使用 Fin+INV+PR+SA+Prod 组合，成本方法在项目初期需确定（移动平均或标准成本）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "跨境电商可以把电商平台订单自动同步到 SAP B1 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。CoreSystems 可开发电商平台（Shopify、抖音小店、亚马逊等）与 SAP B1 的集成接口，实现订单自动生成 SO、出库自动过账 Delivery 和 AR，库存数量实时回写电商平台。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --navy:#0b1220;--navy-2:#111c30;--navy-3:#162240;
+  --accent:#2d7dd2;--accent-2:#4a9eff;--gold:#c9a84c;--green:#4caf82;
+  --white:#f0f4fa;--muted:#8899b4;
+  --border:rgba(255,255,255,0.08);--border-2:rgba(255,255,255,0.14);
+  --mono:'IBM Plex Mono',monospace;
+  --sans-en:'Inter',sans-serif;--sans-zh:'Noto Sans SC',sans-serif;
+  --r:3px;
+
+  /* Industry accent colors */
+  --ind-trade:#2d7dd2;
+  --ind-mfg:#c9a84c;
+  --ind-ecom:#4caf82;
+  --ind-food:#c05c7e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--sans-zh);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none}
+
+[data-lang="zh"] .en{display:none}
+[data-lang="en"] .zh{display:none}
+[data-lang="en"] body{font-family:var(--sans-en)}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(11,18,32,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:32px;height:32px;background:var(--accent);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:500;color:#fff;letter-spacing:-1px;}
+.nav-logo-text{font-size:15px;font-weight:500;}
+.nav-logo-text span{color:var(--muted);font-weight:300;font-size:13px;display:block;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a.active{border-bottom:1px solid var(--accent);padding-bottom:2px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang-btn{font-family:var(--mono);font-size:11px;color:var(--muted);cursor:pointer;border:1px solid var(--border-2);padding:4px 10px;border-radius:var(--r);transition:all .2s;background:transparent;}
+.lang-btn:hover{color:var(--white);border-color:var(--accent)}
+.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:8px 20px;border-radius:var(--r);transition:background .2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--accent-2)}
+
+/* ── PAGE HEADER ── */
+.page-header{padding:80px 40px 56px;max-width:1100px;margin:0 auto;}
+.page-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;}
+.page-header h1{font-size:clamp(26px,4vw,44px);font-weight:600;letter-spacing:-0.5px;line-height:1.2;margin-bottom:16px;}
+.page-header h1 em{font-style:normal;color:var(--accent-2);}
+.page-header p{font-size:15px;color:var(--muted);max-width:640px;line-height:1.8;}
+
+/* ── INDUSTRY SELECTOR BAR ── */
+.ind-bar{
+  background:var(--navy-2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+  display:flex;gap:0;
+  position:sticky;top:64px;z-index:90;
+  overflow-x:auto;scrollbar-width:none;
+}
+.ind-bar::-webkit-scrollbar{display:none}
+.ind-tab{
+  display:flex;align-items:center;gap:10px;
+  padding:18px 28px;
+  font-size:13px;color:var(--muted);
+  cursor:pointer;border-bottom:3px solid transparent;
+  white-space:nowrap;transition:all .2s;
+  border-right:1px solid var(--border);
+}
+.ind-tab:last-child{border-right:none}
+.ind-tab:hover{color:var(--white)}
+.ind-tab.active{color:var(--white)}
+.ind-tab[data-ind="trade"].active{border-bottom-color:var(--ind-trade)}
+.ind-tab[data-ind="mfg"].active{border-bottom-color:var(--ind-mfg)}
+.ind-tab[data-ind="ecom"].active{border-bottom-color:var(--ind-ecom)}
+.ind-tab[data-ind="food"].active{border-bottom-color:var(--ind-food)}
+.ind-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ind-tab[data-ind="trade"] .ind-dot{background:var(--ind-trade)}
+.ind-tab[data-ind="mfg"] .ind-dot{background:var(--ind-mfg)}
+.ind-tab[data-ind="ecom"] .ind-dot{background:var(--ind-ecom)}
+.ind-tab[data-ind="food"] .ind-dot{background:var(--ind-food)}
+
+/* ── INDUSTRY SECTION ── */
+.ind-section{
+  max-width:1100px;margin:0 auto;
+  padding:72px 40px;
+  border-bottom:1px solid var(--border);
+}
+.ind-section:last-of-type{border-bottom:none}
+
+.ind-hero{
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;
+  align-items:start;margin-bottom:56px;
+}
+.ind-left{}
+.ind-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 12px;border-radius:var(--r);margin-bottom:18px;
+  border:1px solid;
+}
+.ind-section[data-ind="trade"] .ind-badge{color:var(--ind-trade);border-color:rgba(45,125,210,0.3);background:rgba(45,125,210,0.08)}
+.ind-section[data-ind="mfg"] .ind-badge{color:var(--ind-mfg);border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.08)}
+.ind-section[data-ind="ecom"] .ind-badge{color:var(--ind-ecom);border-color:rgba(76,175,130,0.3);background:rgba(76,175,130,0.08)}
+.ind-section[data-ind="food"] .ind-badge{color:var(--ind-food);border-color:rgba(192,92,126,0.3);background:rgba(192,92,126,0.08)}
+
+.ind-left h2{font-size:clamp(22px,3vw,34px);font-weight:600;letter-spacing:-0.3px;line-height:1.25;margin-bottom:16px;}
+.ind-left p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px;}
+
+/* ATTR CARD */
+.attr-card{
+  background:var(--navy-2);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+}
+.attr-card-header{
+  padding:12px 20px;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.ind-section[data-ind="trade"] .attr-card-header{background:rgba(45,125,210,0.1);color:var(--ind-trade);}
+.ind-section[data-ind="mfg"] .attr-card-header{background:rgba(201,168,76,0.1);color:var(--ind-mfg);}
+.ind-section[data-ind="ecom"] .attr-card-header{background:rgba(76,175,130,0.1);color:var(--ind-ecom);}
+.ind-section[data-ind="food"] .attr-card-header{background:rgba(192,92,126,0.1);color:var(--ind-food);}
+
+.attr-row{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:12px 20px;border-bottom:1px solid var(--border);gap:20px;
+}
+.attr-row:last-child{border-bottom:none}
+.attr-key{font-size:12px;color:var(--muted);white-space:nowrap;flex-shrink:0;padding-top:2px;}
+.attr-val{font-size:12px;color:var(--white);text-align:right;line-height:1.6;}
+.attr-val.tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;}
+.atag{
+  font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:2px;
+  border:1px solid;
+}
+.ind-section[data-ind="trade"] .atag{color:var(--ind-trade);border-color:rgba(45,125,210,0.3);background:rgba(45,125,210,0.08)}
+.ind-section[data-ind="mfg"] .atag{color:var(--ind-mfg);border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.08)}
+.ind-section[data-ind="ecom"] .atag{color:var(--ind-ecom);border-color:rgba(76,175,130,0.3);background:rgba(76,175,130,0.08)}
+.ind-section[data-ind="food"] .atag{color:var(--ind-food);border-color:rgba(192,92,126,0.3);background:rgba(192,92,126,0.08)}
+
+/* PAIN POINTS */
+.pain-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  margin-bottom:2px;
+}
+.pain-card{
+  background:var(--navy-2);border:1px solid var(--border);
+  padding:24px 22px;
+}
+.pain-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.ind-section[data-ind="trade"] .pain-label{color:var(--ind-trade)}
+.ind-section[data-ind="mfg"] .pain-label{color:var(--ind-mfg)}
+.ind-section[data-ind="ecom"] .pain-label{color:var(--ind-ecom)}
+.ind-section[data-ind="food"] .pain-label{color:var(--ind-food)}
+.pain-title{font-size:14px;font-weight:500;margin-bottom:8px;line-height:1.4;}
+.pain-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+
+/* SOLUTION BLOCK */
+.sol-block{
+  background:var(--navy-3);border:1px solid var(--border-2);
+  border-radius:var(--r);padding:32px;
+  margin-top:2px;
+}
+.sol-block h4{
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.sol-item{}
+.sol-item h5{font-size:13px;font-weight:500;margin-bottom:6px;color:var(--white);}
+.sol-item p{font-size:12px;color:var(--muted);line-height:1.7;}
+
+/* FLOW DIAGRAM */
+.flow-wrap{margin-top:40px;}
+.flow-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.flow-steps{display:flex;align-items:stretch;gap:0;overflow-x:auto;}
+.flow-step{
+  flex:1;min-width:100px;
+  background:var(--navy-2);border:1px solid var(--border);
+  padding:16px 14px;text-align:center;
+  position:relative;
+}
+.flow-step:not(:last-child)::after{
+  content:'→';
+  position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:14px;color:var(--muted);z-index:1;
+}
+.flow-step-num{
+  font-family:var(--mono);font-size:10px;margin-bottom:6px;
+}
+.ind-section[data-ind="trade"] .flow-step-num{color:var(--ind-trade)}
+.ind-section[data-ind="mfg"] .flow-step-num{color:var(--ind-mfg)}
+.ind-section[data-ind="ecom"] .flow-step-num{color:var(--ind-ecom)}
+.ind-section[data-ind="food"] .flow-step-num{color:var(--ind-food)}
+.flow-step-name{font-size:12px;font-weight:500;line-height:1.4;margin-bottom:4px;}
+.flow-step-mod{font-family:var(--mono);font-size:10px;color:var(--muted);}
+
+/* CTA ROW */
+.ind-cta{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--navy-2);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px 32px;margin-top:40px;
+  gap:20px;flex-wrap:wrap;
+}
+.ind-cta p{font-size:14px;color:var(--muted);max-width:500px;line-height:1.7;}
+.btn-primary{background:var(--accent);color:#fff;padding:11px 24px;border-radius:var(--r);font-size:13px;font-weight:500;transition:background .2s;white-space:nowrap;}
+.btn-primary:hover{background:var(--accent-2)}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--border);margin:0 40px;}
+
+/* FOOTER */
+footer{background:var(--navy-3);border-top:1px solid var(--border);padding:40px;}
+.footer-bottom{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:12px;color:var(--muted);}
+
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .page-header{padding:52px 24px 36px}
+  .ind-bar{padding:0 16px}
+  .ind-tab{padding:14px 18px}
+  .ind-section{padding:52px 24px}
+  .ind-hero{grid-template-columns:1fr;gap:32px}
+  .pain-grid{grid-template-columns:1fr}
+  .sol-grid{grid-template-columns:1fr}
+  .flow-steps{flex-direction:column;gap:2px}
+  .flow-step:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}
+  .ind-cta{flex-direction:column;align-items:flex-start}
+  footer{padding:32px 24px}
+  .divider{margin:0 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">CS</div>
+    <div class="nav-logo-text">CoreSystems<span class="zh">信息技术有限公司</span><span class="en">Information Technology</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="coresystems_about.html" class="zh">关于我们</a>
+    <a href="coresystems_about.html" class="en">About</a>
+    <a href="coresystems_services.html" class="zh">服务</a>
+    <a href="coresystems_services.html" class="en">Services</a>
+    <a href="coresystems_industries.html" class="active zh">行业</a>
+    <a href="coresystems_industries.html" class="active en">Industries</a>
+    <a href="coresystems_cases.html" class="zh">案例</a>
+    <a href="coresystems_cases.html" class="en">Cases</a>
+    <a href="coresystems_contact.html" class="zh">联系我们</a>
+    <a href="coresystems_contact.html" class="en">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">EN / 中</button>
+    <a href="coresystems_contact.html" class="nav-cta"><span class="zh">预约评估</span><span class="en">Book Assessment</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow"><span class="zh">行业解决方案 · SAP Business One</span><span class="en">Industry Solutions · SAP Business One</span></div>
+  <h1><span class="zh">相同的系统，<em>不同的配置逻辑</em></span><span class="en">Same system, <em>different configuration logic</em></span></h1>
+  <p><span class="zh">SAP B1 是平台，行业知识决定落地质量。每个行业页用属性字段描述典型痛点、模块组合与业务流程——不写形容词，写配置逻辑。</span><span class="en">SAP B1 is the platform; industry knowledge determines implementation quality. Each industry section uses attribute fields to describe typical pain points, module combinations and business flows — no adjectives, just configuration logic.</span></p>
+</div>
+
+<!-- INDUSTRY TABS -->
+<div class="ind-bar">
+  <div class="ind-tab active" data-ind="trade" onclick="jumpTo('trade',this)">
+    <span class="ind-dot"></span>
+    <span class="zh">贸易 / 工贸一体</span><span class="en">Trade / Mixed Mfg</span>
+  </div>
+  <div class="ind-tab" data-ind="mfg" onclick="jumpTo('mfg',this)">
+    <span class="ind-dot"></span>
+    <span class="zh">制造 / 装配</span><span class="en">Manufacturing</span>
+  </div>
+  <div class="ind-tab" data-ind="ecom" onclick="jumpTo('ecom',this)">
+    <span class="ind-dot"></span>
+    <span class="zh">跨境电商</span><span class="en">Cross-border E-com</span>
+  </div>
+  <div class="ind-tab" data-ind="food" onclick="jumpTo('food',this)">
+    <span class="ind-dot"></span>
+    <span class="zh">食品 / 分销</span><span class="en">Food & Distribution</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     INDUSTRY 01 · TRADE / MIXED MFG
+══════════════════════════════════════════════ -->
+<div class="ind-section" id="trade" data-ind="trade">
+
+  <div class="ind-hero">
+    <div class="ind-left">
+      <div class="ind-badge"><span class="ind-dot"></span> IND-01</div>
+      <h2><span class="zh">贸易 / 工贸一体</span><span class="en">Trade & Mixed Manufacturing</span></h2>
+      <p><span class="zh">纯贸易或同时兼有自产的工贸企业，核心挑战在于多供应商采购管控、客户报价与毛利追踪、以及财务对账效率。SAP B1 的采销存财一体化是此类企业最直接的价值点。</span><span class="en">Pure trading or mixed trade-manufacturing businesses. Core challenges: multi-supplier procurement control, customer quoting and margin tracking, and financial reconciliation efficiency. SAP B1's integrated purchase-sales-inventory-finance is the most direct value for this segment.</span></p>
+    </div>
+
+    <div class="attr-card">
+      <div class="attr-card-header">INDUSTRY ATTRIBUTES</div>
+      <div class="attr-row">
+        <span class="attr-key zh">行业</span><span class="attr-key en">Industry</span>
+        <span class="attr-val">贸易 / 工贸一体 · Trade / Mixed Mfg</span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">常见规模</span><span class="attr-key en">Typical Scale</span>
+        <span class="attr-val"><span class="zh">年营收 3,000 万 – 5 亿 · 10–200 人</span><span class="en">¥30M–500M revenue · 10–200 staff</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">模块组合</span><span class="attr-key en">Module Set</span>
+        <span class="attr-val tags">
+          <span class="atag">Fin</span><span class="atag">PR</span><span class="atag">SA</span><span class="atag">INV</span><span class="atag">±Prod</span><span class="atag">±MRP</span>
+        </span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">典型集成</span><span class="attr-key en">Integrations</span>
+        <span class="attr-val tags"><span class="atag">CRM</span><span class="atag zh">电商平台</span><span class="atag en">E-com</span><span class="atag zh">银行接口</span><span class="atag en">Bank API</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">成本方法</span><span class="attr-key en">Cost Method</span>
+        <span class="attr-val"><span class="zh">移动平均（纯贸易首选）</span><span class="en">Moving Average (trade default)</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">交付周期</span><span class="attr-key en">Timeline</span>
+        <span class="attr-val">6 – 10 weeks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIN POINTS -->
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-label">PAIN-01</div>
+      <div class="pain-title"><span class="zh">库存与财务不一致</span><span class="en">Inventory vs. Finance Mismatch</span></div>
+      <div class="pain-desc"><span class="zh">仓库台账与财务账面库存金额对不上，月末对账耗时 3–5 天，依赖手工 Excel 调整，误差率高。</span><span class="en">Warehouse stock records don't match the GL inventory balance. Month-end reconciliation takes 3–5 days with manual Excel adjustments and high error rates.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-02</div>
+      <div class="pain-title"><span class="zh">毛利不透明</span><span class="en">Opaque Gross Margin</span></div>
+      <div class="pain-desc"><span class="zh">销售报价时不知道当前采购成本，事后算毛利靠 Excel 拼凑，无法实时看到每张订单的盈亏。</span><span class="en">Sales reps can't see current purchase cost when quoting. Post-sale margin calculation relies on Excel patch-up; no real-time per-order P&L visibility.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-03</div>
+      <div class="pain-title"><span class="zh">采购付款管控缺失</span><span class="en">Weak Procurement Control</span></div>
+      <div class="pain-desc"><span class="zh">采购订单、入库和付款三个环节分散在不同系统或人工记录，超额付款、漏入库、重复开票等问题频繁出现。</span><span class="en">Purchase order, goods receipt and payment are tracked in separate systems or manually. Overpayments, missed receipts and duplicate invoices occur regularly.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-04</div>
+      <div class="pain-title"><span class="zh">应收账款跟踪困难</span><span class="en">AR Tracking Difficulty</span></div>
+      <div class="pain-desc"><span class="zh">客户欠款靠人工催收，账龄分析不及时，坏账风险难以预判，信用额度控制全凭经验。</span><span class="en">Customer collections rely on manual follow-up. Aging analysis is delayed, bad-debt risk is hard to forecast, and credit limit control is experience-based.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-05</div>
+      <div class="pain-title"><span class="zh">多币种汇率处理混乱</span><span class="en">Multi-Currency Chaos</span></div>
+      <div class="pain-desc"><span class="zh">外贸企业涉及美元/欧元/港币等多币种，汇兑损益计算依赖人工，外汇重估漏做或做错导致财报失真。</span><span class="en">Trade companies dealing in USD/EUR/HKD must manually calculate FX gains/losses. Missed or incorrect revaluations distort financial statements.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-06</div>
+      <div class="pain-title"><span class="zh">自产部分成本核算难</span><span class="en">Production Cost Opacity (Mixed)</span></div>
+      <div class="pain-desc"><span class="zh">工贸一体企业既有采购品又有自产品，两类货物的成本逻辑不同，合并到同一个系统后成本结转容易出错。</span><span class="en">Mixed manufacturers combine purchased and self-produced goods, each with different cost logic. Merging them in one system often leads to incorrect cost roll-ups.</span></div>
+    </div>
+  </div>
+
+  <!-- SOLUTION -->
+  <div class="sol-block">
+    <h4><span class="zh">SAP B1 配置逻辑 · 贸易 / 工贸一体</span><span class="en">SAP B1 Configuration Logic · Trade / Mixed Mfg</span></h4>
+    <div class="sol-grid">
+      <div class="sol-item">
+        <h5><span class="zh">库存 ↔ 财务实时联动</span><span class="en">Inventory ↔ Finance Real-time Sync</span></h5>
+        <p><span class="zh">每笔入库/出库自动触发库存科目分录，消除手工对账。移动平均成本自动更新，库存账面值与数量实时一致。</span><span class="en">Every receipt/issue auto-generates inventory journal entries, eliminating manual reconciliation. Moving average cost auto-updates; book value and quantity stay in real-time sync.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">订单毛利实时可见</span><span class="en">Per-Order Margin Visibility</span></h5>
+        <p><span class="zh">SO 含成本字段，交货时自动结转 COGS，销售报告可直接输出每张订单的实际毛利率，无需事后 Excel 拼凑。</span><span class="en">Sales orders include cost fields; COGS auto-posts at delivery. Sales reports output actual gross margin per order with no post-hoc Excel work.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">三单匹配管控采购</span><span class="en">3-Way Match for Procurement</span></h5>
+        <p><span class="zh">PO → 入库单（GRPO）→ AP 发票三单匹配，系统拦截超额付款，自动生成应付账款，消除重复付款风险。</span><span class="en">PO → GRPO → AP invoice 3-way match. System blocks overpayment, auto-generates payables, eliminates duplicate payment risk.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">AR 账龄与信用额度管控</span><span class="en">AR Aging & Credit Limit Control</span></h5>
+        <p><span class="zh">内置账龄分析报告（30/60/90/90+天），客户信用额度超限时系统自动警示，阻止新订单创建（可配置）。</span><span class="en">Built-in aging analysis (30/60/90/90+ days). System alerts and optionally blocks new orders when customer credit limit is exceeded.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">多币种自动重估</span><span class="en">Automatic Multi-Currency Revaluation</span></h5>
+        <p><span class="zh">期末一键执行外汇重估，自动按汇率差计算汇兑损益并生成对应凭证，支持多汇率来源配置。</span><span class="en">Period-end FX revaluation runs in one step, auto-calculating exchange differences and generating journals. Multiple exchange rate sources supported.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">工贸一体成本隔离</span><span class="en">Cost Isolation for Mixed Mfg</span></h5>
+        <p><span class="zh">采购品走移动平均，自产品走生产工单成本归集，两条成本路径在同一系统内并行，科目体系设计时预先隔离。</span><span class="en">Purchased items use moving average; self-produced items use production order cost accumulation. Two cost paths run in parallel within one system, isolated at the CoA design stage.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW -->
+  <div class="flow-wrap">
+    <div class="flow-title"><span class="zh">典型业务流程（贸易）</span><span class="en">Typical Business Flow (Trade)</span></div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-step-num">01</div><div class="flow-step-name"><span class="zh">询报价</span><span class="en">Quotation</span></div><div class="flow-step-mod">SA · Quotation</div></div>
+      <div class="flow-step"><div class="flow-step-num">02</div><div class="flow-step-name"><span class="zh">销售订单</span><span class="en">Sales Order</span></div><div class="flow-step-mod">SA · SO</div></div>
+      <div class="flow-step"><div class="flow-step-num">03</div><div class="flow-step-name"><span class="zh">采购订单</span><span class="en">Purchase Order</span></div><div class="flow-step-mod">PR · PO</div></div>
+      <div class="flow-step"><div class="flow-step-num">04</div><div class="flow-step-name"><span class="zh">入库</span><span class="en">Goods Receipt</span></div><div class="flow-step-mod">INV · GRPO</div></div>
+      <div class="flow-step"><div class="flow-step-num">05</div><div class="flow-step-name"><span class="zh">发货</span><span class="en">Delivery</span></div><div class="flow-step-mod">INV · Delivery</div></div>
+      <div class="flow-step"><div class="flow-step-num">06</div><div class="flow-step-name"><span class="zh">开票</span><span class="en">AR Invoice</span></div><div class="flow-step-mod">SA · AR Inv</div></div>
+      <div class="flow-step"><div class="flow-step-num">07</div><div class="flow-step-name"><span class="zh">收款对账</span><span class="en">Payment & Recon</span></div><div class="flow-step-mod">Fin · Receipt</div></div>
+    </div>
+  </div>
+
+  <div class="ind-cta">
+    <p><span class="zh">贸易 / 工贸一体企业免费评估：我们会根据您的规模、品类复杂度和现有系统，给出具体模块组合与报价范围。</span><span class="en">Free assessment for trade / mixed-mfg businesses: we'll recommend a specific module combination and indicative pricing based on your scale, product complexity and current system.</span></p>
+    <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Free Assessment →</span></a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     INDUSTRY 02 · MANUFACTURING
+══════════════════════════════════════════════ -->
+<div class="ind-section" id="mfg" data-ind="mfg">
+
+  <div class="ind-hero">
+    <div class="ind-left">
+      <div class="ind-badge"><span class="ind-dot"></span> IND-02</div>
+      <h2><span class="zh">制造 / 装配</span><span class="en">Manufacturing & Assembly</span></h2>
+      <p><span class="zh">离散制造与装配企业，核心挑战在于 BOM 精度、工单成本归集、外协管理与生产进度可视化。SAP B1 的生产模块将 BOM、工单、投料与完工汇报整合在一个流程中，成本自动结转至成品。</span><span class="en">Discrete manufacturing and assembly businesses. Core challenges: BOM accuracy, work order cost accumulation, subcontracting management and production progress visibility. SAP B1's production module integrates BOM, work orders, material issues and completion reporting in one flow, with costs automatically rolled up to finished goods.</span></p>
+    </div>
+
+    <div class="attr-card">
+      <div class="attr-card-header">INDUSTRY ATTRIBUTES</div>
+      <div class="attr-row">
+        <span class="attr-key zh">行业</span><span class="attr-key en">Industry</span>
+        <span class="attr-val">制造 / 装配 · Manufacturing / Assembly</span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">常见规模</span><span class="attr-key en">Typical Scale</span>
+        <span class="attr-val"><span class="zh">年营收 5,000 万 – 10 亿 · 50–500 人</span><span class="en">¥50M–1B revenue · 50–500 staff</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">模块组合</span><span class="attr-key en">Module Set</span>
+        <span class="attr-val tags">
+          <span class="atag">Fin</span><span class="atag">PR</span><span class="atag">SA</span><span class="atag">INV</span><span class="atag">Prod</span><span class="atag">MRP</span><span class="atag">±WMS</span>
+        </span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">典型集成</span><span class="attr-key en">Integrations</span>
+        <span class="attr-val tags"><span class="atag">MES</span><span class="atag">WMS</span><span class="atag">QC</span><span class="atag zh">条码/PDA</span><span class="atag en">Barcode/PDA</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">成本方法</span><span class="attr-key en">Cost Method</span>
+        <span class="attr-val"><span class="zh">标准成本（需项目初期锁定）</span><span class="en">Standard Cost (locked at project start)</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">交付周期</span><span class="attr-key en">Timeline</span>
+        <span class="attr-val">10 – 16 weeks</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-label">PAIN-01</div>
+      <div class="pain-title"><span class="zh">BOM 版本混乱</span><span class="en">BOM Version Chaos</span></div>
+      <div class="pain-desc"><span class="zh">产品 BOM 存在多个版本，Excel 维护易出错，投料时用错版本导致生产超耗或成品成本失真。</span><span class="en">Multiple BOM versions exist; Excel maintenance is error-prone. Using the wrong version at issue causes material over-consumption or distorted finished-goods costs.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-02</div>
+      <div class="pain-title"><span class="zh">工单成本归集不准</span><span class="en">Inaccurate Work Order Costing</span></div>
+      <div class="pain-desc"><span class="zh">材料成本、人工、制造费用无法在工单维度准确归集，月末成本结转依赖人工分摊，差异大且不可追溯。</span><span class="en">Material, labour and overhead costs can't be accurately accumulated at work-order level. Month-end cost allocation is manual, with large and untraceable variances.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-03</div>
+      <div class="pain-title"><span class="zh">外协加工管控缺失</span><span class="en">Subcontracting Control Gap</span></div>
+      <div class="pain-desc"><span class="zh">发往外协厂的半成品数量和成本缺乏跟踪，外协费用结算与入库核对依赖人工，容易出现漏结或多结。</span><span class="en">WIP sent to subcontractors lacks tracking for quantity and cost. Settlement and receipt reconciliation is manual, leading to under- or over-billing.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-04</div>
+      <div class="pain-title"><span class="zh">MRP 计划缺失或不准</span><span class="en">MRP Planning Absent or Inaccurate</span></div>
+      <div class="pain-desc"><span class="zh">采购计划和生产排程靠经验拍板，导致原材料积压或断料，交期延误和库存占用资金问题并存。</span><span class="en">Purchasing and production scheduling relies on gut feel, leading to raw material overstock or shortages, delivery delays and capital tied up in inventory.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-05</div>
+      <div class="pain-title"><span class="zh">批次序列号追溯困难</span><span class="en">Batch / Serial Traceability Gap</span></div>
+      <div class="pain-desc"><span class="zh">需要追溯某批原材料流向哪些成品、哪些客户，但缺乏系统支撑，质量事件发生时召回范围难以确定。</span><span class="en">Tracing which finished goods and customers received a specific raw material batch is impossible without system support, making recall scope determination difficult.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-06</div>
+      <div class="pain-title"><span class="zh">生产进度不透明</span><span class="en">Production Progress Opacity</span></div>
+      <div class="pain-desc"><span class="zh">管理层和销售无法实时查询某张销售订单对应的生产进度，交期承诺全靠生产主管口头反馈。</span><span class="en">Management and sales can't query real-time production progress for a specific sales order; delivery commitments rely entirely on verbal feedback from production supervisors.</span></div>
+    </div>
+  </div>
+
+  <div class="sol-block">
+    <h4><span class="zh">SAP B1 配置逻辑 · 制造 / 装配</span><span class="en">SAP B1 Configuration Logic · Manufacturing / Assembly</span></h4>
+    <div class="sol-grid">
+      <div class="sol-item">
+        <h5><span class="zh">BOM 版本管理</span><span class="en">BOM Version Control</span></h5>
+        <p><span class="zh">B1 支持多版本 BOM，工单创建时调用指定版本，投料按版本 BOM 自动计算用量，版本变更有记录可追溯。</span><span class="en">B1 supports multiple BOM versions; work orders reference a specific version. Material issues are auto-calculated from that version; version changes are logged and traceable.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">工单三维成本归集</span><span class="en">3-Dimension Work Order Costing</span></h5>
+        <p><span class="zh">材料成本通过投料单实时归集至工单，人工与制造费用通过资源/工作中心配置自动分摊，工单关闭时自动生成成品入库凭证。</span><span class="en">Material costs accumulate in real-time via issue vouchers; labour and overhead auto-allocate via resource/work-centre setup. Work-order closure auto-generates finished goods receipt journal.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">外协专项管理</span><span class="en">Dedicated Subcontracting Management</span></h5>
+        <p><span class="zh">外协工单跟踪发出半成品数量与成本，外协完工入库时自动核对，AP 发票与外协工单三单匹配，杜绝多结漏结。</span><span class="en">Subcontracting work orders track WIP quantity and cost sent out; receipts auto-reconcile on completion. AP invoice 3-way match against subcontracting work orders eliminates over/under billing.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">MRP 运算与建议单</span><span class="en">MRP Run & Recommendation Orders</span></h5>
+        <p><span class="zh">基于 SO / 预测 / 最低库存运行 MRP，自动生成采购建议单和生产建议单，缺料预警提前暴露供应风险。</span><span class="en">MRP runs based on SO / forecast / min-stock, auto-generating purchase and production recommendations. Shortage alerts surface supply risks before they become delivery failures.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">批次序列全程追溯</span><span class="en">End-to-End Batch / Serial Traceability</span></h5>
+        <p><span class="zh">批次追溯报告可正向查询（原材料 → 工单 → 成品 → 客户发货）或反向查询（客户投诉批次 → 原材料来源），满足质量召回需求。</span><span class="en">Batch traceability report supports forward query (raw material → work order → FG → customer shipment) and backward query (complaint batch → raw material source) for quality recall requirements.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">生产进度实时查询</span><span class="en">Real-time Production Progress</span></h5>
+        <p><span class="zh">工单状态（计划/已发料/部分完工/关闭）实时更新，销售可通过 SO 直接查询关联工单状态，管理层可看生产汇总看板。</span><span class="en">Work-order status (planned / issued / partially complete / closed) updates in real-time. Sales can query linked work-order status directly from SO; management can view production summary dashboards.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-wrap">
+    <div class="flow-title"><span class="zh">典型业务流程（制造）</span><span class="en">Typical Business Flow (Manufacturing)</span></div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-step-num">01</div><div class="flow-step-name"><span class="zh">销售订单</span><span class="en">Sales Order</span></div><div class="flow-step-mod">SA · SO</div></div>
+      <div class="flow-step"><div class="flow-step-num">02</div><div class="flow-step-name"><span class="zh">MRP 运算</span><span class="en">MRP Run</span></div><div class="flow-step-mod">MRP</div></div>
+      <div class="flow-step"><div class="flow-step-num">03</div><div class="flow-step-name"><span class="zh">生产工单</span><span class="en">Production Order</span></div><div class="flow-step-mod">Prod · WO</div></div>
+      <div class="flow-step"><div class="flow-step-num">04</div><div class="flow-step-name"><span class="zh">投料出库</span><span class="en">Material Issue</span></div><div class="flow-step-mod">INV · Issue</div></div>
+      <div class="flow-step"><div class="flow-step-num">05</div><div class="flow-step-name"><span class="zh">完工汇报</span><span class="en">Completion Report</span></div><div class="flow-step-mod">Prod · Receipt</div></div>
+      <div class="flow-step"><div class="flow-step-num">06</div><div class="flow-step-name"><span class="zh">发货</span><span class="en">Delivery</span></div><div class="flow-step-mod">INV · Delivery</div></div>
+      <div class="flow-step"><div class="flow-step-num">07</div><div class="flow-step-name"><span class="zh">开票收款</span><span class="en">Invoice & Payment</span></div><div class="flow-step-mod">SA · AR · Fin</div></div>
+    </div>
+  </div>
+
+  <div class="ind-cta">
+    <p><span class="zh">制造企业免费评估：我们会确认您的 BOM 层级、成本方法选择、批次序列需求与 MRP 运算参数，给出具体交付方案。</span><span class="en">Free assessment for manufacturers: we'll confirm your BOM levels, cost method choice, batch/serial requirements and MRP parameters, then provide a specific delivery plan.</span></p>
+    <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Free Assessment →</span></a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     INDUSTRY 03 · CROSS-BORDER E-COM
+══════════════════════════════════════════════ -->
+<div class="ind-section" id="ecom" data-ind="ecom">
+
+  <div class="ind-hero">
+    <div class="ind-left">
+      <div class="ind-badge"><span class="ind-dot"></span> IND-03</div>
+      <h2><span class="zh">跨境电商</span><span class="en">Cross-border E-commerce</span></h2>
+      <p><span class="zh">面向 Amazon、Shopify、抖音小店等多平台运营的跨境电商企业，核心挑战在于多平台订单汇聚、多币种结算、库存跨仓协调与广告费用分摊到 SKU 级别的利润核算。</span><span class="en">Cross-border e-commerce businesses operating across Amazon, Shopify, TikTok Shop and other platforms. Core challenges: multi-platform order consolidation, multi-currency settlement, cross-warehouse inventory coordination and SKU-level profit calculation including ad spend allocation.</span></p>
+    </div>
+
+    <div class="attr-card">
+      <div class="attr-card-header">INDUSTRY ATTRIBUTES</div>
+      <div class="attr-row">
+        <span class="attr-key zh">行业</span><span class="attr-key en">Industry</span>
+        <span class="attr-val">跨境电商 · Cross-border E-commerce</span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">常见规模</span><span class="attr-key en">Typical Scale</span>
+        <span class="attr-val"><span class="zh">年营收 1,000 万 – 3 亿 · 10–100 人</span><span class="en">¥10M–300M revenue · 10–100 staff</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">模块组合</span><span class="attr-key en">Module Set</span>
+        <span class="attr-val tags">
+          <span class="atag">Fin</span><span class="atag">PR</span><span class="atag">SA</span><span class="atag">INV</span><span class="atag">±WMS</span>
+        </span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">典型集成</span><span class="attr-key en">Integrations</span>
+        <span class="attr-val tags">
+          <span class="atag">Amazon</span><span class="atag">Shopify</span><span class="atag zh">抖音小店</span><span class="atag en">TikTok Shop</span><span class="atag">PayPal</span><span class="atag">FBA</span>
+        </span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">成本方法</span><span class="attr-key en">Cost Method</span>
+        <span class="attr-val"><span class="zh">移动平均（含头程运费摊入）</span><span class="en">Moving Average (incl. first-mile freight)</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">交付周期</span><span class="attr-key en">Timeline</span>
+        <span class="attr-val">8 – 14 weeks</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-label">PAIN-01</div>
+      <div class="pain-title"><span class="zh">多平台订单手工汇总</span><span class="en">Manual Multi-platform Order Aggregation</span></div>
+      <div class="pain-desc"><span class="zh">每天从 Amazon 后台、Shopify、抖音小店分别导出订单，人工汇总到 Excel，出错率高，延误出货。</span><span class="en">Daily manual export from Amazon Seller Central, Shopify, TikTok Shop into Excel for aggregation. High error rate and shipping delays.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-02</div>
+      <div class="pain-title"><span class="zh">FBA 库存与本地账不符</span><span class="en">FBA Stock vs. Local Book Mismatch</span></div>
+      <div class="pain-desc"><span class="zh">海外 FBA 仓库存与国内 B1 系统账面数量不一致，补货决策依赖人工核对，容易断货或积压。</span><span class="en">Overseas FBA warehouse stock doesn't match domestic B1 system book quantities. Replenishment decisions rely on manual reconciliation, leading to stockouts or overstock.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-03</div>
+      <div class="pain-title"><span class="zh">SKU 利润核算不清</span><span class="en">SKU-level Profitability Unclear</span></div>
+      <div class="pain-desc"><span class="zh">产品成本、头程运费、平台佣金、广告费、退货成本无法汇聚到 SKU 维度，不知道哪款产品真正赚钱。</span><span class="en">Product cost, first-mile freight, platform commission, ad spend and return costs can't be aggregated at SKU level. Unknown which products are truly profitable.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-04</div>
+      <div class="pain-title"><span class="zh">多币种回款对账复杂</span><span class="en">Multi-currency Settlement Complexity</span></div>
+      <div class="pain-desc"><span class="zh">Amazon、PayPal、Shopify Payments 分别用不同币种打款，汇率时点不同，手工核对每笔回款来源极其耗时。</span><span class="en">Amazon, PayPal and Shopify Payments each remit in different currencies at different exchange rates. Manual reconciliation of each remittance source is extremely time-consuming.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-05</div>
+      <div class="pain-title"><span class="zh">退货与退款处理混乱</span><span class="en">Returns & Refund Process Chaos</span></div>
+      <div class="pain-desc"><span class="zh">跨境退货率高，退货入库、库存质检、退款开票、成本冲销四个环节缺乏系统串联，账务处理滞后。</span><span class="en">High cross-border return rates with no system linking receipt, QC inspection, refund invoice and cost reversal — resulting in delayed accounting.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-06</div>
+      <div class="pain-title"><span class="zh">头程运费摊入成本缺失</span><span class="en">First-mile Freight Not in COGS</span></div>
+      <div class="pain-desc"><span class="zh">头程运费（海运/空运）未纳入货物成本，导致库存账面成本低估，毛利虚高，月末补录费时费力。</span><span class="en">First-mile freight (sea/air) not included in inventory cost, understating book cost and overstating gross margin. Month-end catch-up entries are time-consuming.</span></div>
+    </div>
+  </div>
+
+  <div class="sol-block">
+    <h4><span class="zh">SAP B1 配置逻辑 · 跨境电商</span><span class="en">SAP B1 Configuration Logic · Cross-border E-commerce</span></h4>
+    <div class="sol-grid">
+      <div class="sol-item">
+        <h5><span class="zh">多平台订单自动同步</span><span class="en">Multi-platform Auto Order Sync</span></h5>
+        <p><span class="zh">通过 CoreSystems 集成接口，各平台订单自动同步至 B1 Sales Order，出库触发 Delivery 和 AR Invoice，库存扣减实时反馈至平台。</span><span class="en">Via CoreSystems integration, orders from each platform auto-sync to B1 Sales Orders. Shipment triggers Delivery and AR Invoice; inventory deduction feeds back to platforms in real-time.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">FBA 库存双向同步</span><span class="en">FBA Inventory Two-way Sync</span></h5>
+        <p><span class="zh">FBA 仓库存（可售 / 不可售 / 在途）实时同步至 B1 对应仓库，补货建议基于 B1 MRP 运算而非经验，断货风险大幅降低。</span><span class="en">FBA inventory (sellable / unsellable / in-transit) syncs in real-time to corresponding B1 warehouses. Replenishment recommendations come from B1 MRP, not gut feel, significantly reducing stockout risk.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">SKU 利润中心核算</span><span class="en">SKU Profit Centre Accounting</span></h5>
+        <p><span class="zh">通过利润中心维度，将产品成本、头程、佣金、广告费、退货成本归集至 SKU，输出真实的 SKU 级毛利报告。</span><span class="en">Using profit centre dimensions, product cost, freight, commission, ad spend and return costs are accumulated per SKU, outputting genuine SKU-level gross margin reports.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">多币种结算自动匹配</span><span class="en">Multi-currency Settlement Auto-matching</span></h5>
+        <p><span class="zh">平台回款按币种自动创建收款记录，与 AR Invoice 自动核销，汇兑损益自动计算，月末一键重估。</span><span class="en">Platform remittances auto-create payment records by currency, auto-offsetting against AR invoices with automatic FX gain/loss calculation and one-step month-end revaluation.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">退货全流程系统化</span><span class="en">Systematic Returns Flow</span></h5>
+        <p><span class="zh">退货入库 → 质检判定（良品/不良） → 退款 AR 贷项凭证 → 成本自动冲销，四个环节在 B1 内完整串联，账务实时。</span><span class="en">Returns receipt → QC determination (good/defective) → AR credit memo → auto cost reversal: four steps fully linked inside B1 with real-time accounting.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">头程运费摊入库存成本</span><span class="en">First-mile Freight into Inventory Cost</span></h5>
+        <p><span class="zh">通过 Landed Cost 功能，将海运/空运费用按数量或金额比例摊入对应货物成本，库存账面值包含完整到岸成本。</span><span class="en">Using Landed Cost, sea/air freight is apportioned by quantity or value ratio into the corresponding item cost. Inventory book value reflects full landed cost.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-wrap">
+    <div class="flow-title"><span class="zh">典型业务流程（跨境电商）</span><span class="en">Typical Business Flow (Cross-border E-com)</span></div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-step-num">01</div><div class="flow-step-name"><span class="zh">平台订单同步</span><span class="en">Platform Order Sync</span></div><div class="flow-step-mod">API → SO</div></div>
+      <div class="flow-step"><div class="flow-step-num">02</div><div class="flow-step-name"><span class="zh">备货 / 备仓</span><span class="en">Stock / FBA Prep</span></div><div class="flow-step-mod">INV · Transfer</div></div>
+      <div class="flow-step"><div class="flow-step-num">03</div><div class="flow-step-name"><span class="zh">发货出库</span><span class="en">Shipment</span></div><div class="flow-step-mod">INV · Delivery</div></div>
+      <div class="flow-step"><div class="flow-step-num">04</div><div class="flow-step-name"><span class="zh">AR 开票</span><span class="en">AR Invoice</span></div><div class="flow-step-mod">SA · AR Inv</div></div>
+      <div class="flow-step"><div class="flow-step-num">05</div><div class="flow-step-name"><span class="zh">平台回款</span><span class="en">Platform Remittance</span></div><div class="flow-step-mod">Fin · Receipt</div></div>
+      <div class="flow-step"><div class="flow-step-num">06</div><div class="flow-step-name"><span class="zh">头程摊入成本</span><span class="en">Landed Cost</span></div><div class="flow-step-mod">Fin · Landed Cost</div></div>
+      <div class="flow-step"><div class="flow-step-num">07</div><div class="flow-step-name"><span class="zh">SKU 利润报告</span><span class="en">SKU P&L Report</span></div><div class="flow-step-mod">Report</div></div>
+    </div>
+  </div>
+
+  <div class="ind-cta">
+    <p><span class="zh">跨境电商免费评估：我们会了解您运营的平台、仓库分布、主要币种与核心利润核算诉求，给出集成方案与报价范围。</span><span class="en">Free assessment for cross-border e-commerce: we'll understand your platforms, warehouse distribution, currencies and core profit reporting needs, then provide an integration plan and indicative pricing.</span></p>
+    <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Free Assessment →</span></a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     INDUSTRY 04 · FOOD & DISTRIBUTION
+══════════════════════════════════════════════ -->
+<div class="ind-section" id="food" data-ind="food">
+
+  <div class="ind-hero">
+    <div class="ind-left">
+      <div class="ind-badge"><span class="ind-dot"></span> IND-04</div>
+      <h2><span class="zh">食品 / 分销</span><span class="en">Food & Distribution</span></h2>
+      <p><span class="zh">食品、冷链、快消品分销企业，核心挑战在于批次效期管理、先进先出（FEFO）出库控制、多客户多渠道价格体系，以及供应商管理与合规追溯。</span><span class="en">Food, cold-chain and FMCG distribution businesses. Core challenges: batch expiry management, FEFO (First Expiry First Out) issue control, multi-customer multi-channel pricing, supplier management and compliance traceability.</span></p>
+    </div>
+
+    <div class="attr-card">
+      <div class="attr-card-header">INDUSTRY ATTRIBUTES</div>
+      <div class="attr-row">
+        <span class="attr-key zh">行业</span><span class="attr-key en">Industry</span>
+        <span class="attr-val">食品 / 冷链 / 快消分销 · Food / Cold-chain / FMCG Distribution</span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">常见规模</span><span class="attr-key en">Typical Scale</span>
+        <span class="attr-val"><span class="zh">年营收 3,000 万 – 5 亿 · 20–300 人</span><span class="en">¥30M–500M revenue · 20–300 staff</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">模块组合</span><span class="attr-key en">Module Set</span>
+        <span class="attr-val tags">
+          <span class="atag">Fin</span><span class="atag">PR</span><span class="atag">SA</span><span class="atag">INV+批次</span><span class="atag">±WMS</span>
+        </span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">关键功能</span><span class="attr-key en">Key Features</span>
+        <span class="attr-val tags">
+          <span class="atag">批次效期</span><span class="atag">FEFO</span><span class="atag zh">多价格表</span><span class="atag en">Price Lists</span><span class="atag">Landed Cost</span>
+        </span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">成本方法</span><span class="attr-key en">Cost Method</span>
+        <span class="attr-val"><span class="zh">移动平均（含进口关税 / 头程）</span><span class="en">Moving Average (incl. import duty / freight)</span></span>
+      </div>
+      <div class="attr-row">
+        <span class="attr-key zh">交付周期</span><span class="attr-key en">Timeline</span>
+        <span class="attr-val">8 – 12 weeks</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-label">PAIN-01</div>
+      <div class="pain-title"><span class="zh">批次效期管理缺失</span><span class="en">Batch Expiry Management Gap</span></div>
+      <div class="pain-desc"><span class="zh">无法实时查询各批次库存剩余效期，临期品未能及时处理，导致过期报废损失；召回时无法追溯流向。</span><span class="en">Can't query remaining shelf life by batch in real time. Near-expiry stock isn't handled in time, causing write-off losses. Recall traceability is impossible.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-02</div>
+      <div class="pain-title"><span class="zh">出库不遵守 FEFO</span><span class="en">FEFO Not Enforced at Issue</span></div>
+      <div class="pain-desc"><span class="zh">仓库出库凭经验或随意选批次，未能做到先到期先出，导致后进的货先卖，旧批次积压至过期。</span><span class="en">Warehouse issues items based on habit or random batch selection rather than FEFO, causing newer stock to ship first while older batches accumulate past expiry.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-03</div>
+      <div class="pain-title"><span class="zh">多客户价格体系混乱</span><span class="en">Multi-customer Pricing Chaos</span></div>
+      <div class="pain-desc"><span class="zh">大客户、KA 渠道、小B客户、零售价格各不同，靠人工记忆或 Excel 维护，报价出错、价格泄露问题频发。</span><span class="en">Key accounts, KA channels, small B-clients and retail all have different prices, maintained manually or in Excel. Quoting errors and price leaks are frequent.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-04</div>
+      <div class="pain-title"><span class="zh">进口关税 / 运费未入成本</span><span class="en">Import Duty / Freight Not in Cost</span></div>
+      <div class="pain-desc"><span class="zh">进口食品涉及关税、增值税、检验检疫费、头程运费，这些费用未摊入货物成本，导致毛利虚高，定价失真。</span><span class="en">Imported food involves customs duty, VAT, inspection fees and freight, none of which are apportioned into item cost, overstating gross margin and distorting pricing decisions.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-05</div>
+      <div class="pain-title"><span class="zh">供应商合规资质管理</span><span class="en">Supplier Compliance Management</span></div>
+      <div class="pain-desc"><span class="zh">食品供应商需维护营业执照、食品经营许可证、检测报告等资质文件，到期未更新会带来合规风险，无系统提醒。</span><span class="en">Food suppliers require business licences, food operation permits and inspection reports. Expired documents not caught in time create compliance risk; no system reminders exist.</span></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-label">PAIN-06</div>
+      <div class="pain-title"><span class="zh">退货与换货流程不规范</span><span class="en">Non-standard Return / Exchange Process</span></div>
+      <div class="pain-desc"><span class="zh">客户退货（破损/过期/错发）处理流程不统一，退货入库、质检、换货发货、退款开票四个环节各自为政，账务滞后。</span><span class="en">Customer return handling (damaged / expired / wrong item) is inconsistent. Receiving, QC, exchange shipment and credit memo are handled independently, with delayed accounting.</span></div>
+    </div>
+  </div>
+
+  <div class="sol-block">
+    <h4><span class="zh">SAP B1 配置逻辑 · 食品 / 分销</span><span class="en">SAP B1 Configuration Logic · Food & Distribution</span></h4>
+    <div class="sol-grid">
+      <div class="sol-item">
+        <h5><span class="zh">批次效期实时监控</span><span class="en">Real-time Batch Expiry Monitoring</span></div>
+        <p><span class="zh">批次主数据含生产日期、到期日、剩余天数字段。临期预警报告按天/周/月维度输出，自动标记需处理批次。</span><span class="en">Batch master data includes manufacture date, expiry date and remaining days. Near-expiry alert reports output by day/week/month dimension, automatically flagging batches requiring action.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">FEFO 出库规则强制执行</span><span class="en">FEFO Enforced at Issue</span></h5>
+        <p><span class="zh">系统在创建发货单时自动按最早到期日排序推荐批次，仓库人员只需确认，减少人工判断，确保 FEFO 合规。</span><span class="en">System auto-sorts recommended batches by earliest expiry when creating delivery orders. Warehouse staff confirm only; human judgment is minimised and FEFO compliance ensured.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">多级价格表体系</span><span class="en">Multi-level Price List System</span></h5>
+        <p><span class="zh">B1 支持多个价格表（大客户价、KA 价、渠道价、零售价），按客户或客户组自动调用，报价单报价来源可追溯，无需人工记忆。</span><span class="en">B1 supports multiple price lists (key account, KA, channel, retail), auto-applied by customer or customer group. Quotation price source is traceable; no manual memorisation required.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">进口费用完整 Landed Cost</span><span class="en">Full Import Landed Cost</span></h5>
+        <p><span class="zh">关税、增值税、检验费、头程运费通过 Landed Cost 单据按比例摊入各 SKU 货物成本，库存账面值反映真实到岸完全成本。</span><span class="en">Duty, VAT, inspection fees and first-mile freight are apportioned to each SKU's inventory cost via Landed Cost documents. Book value reflects true total landed cost.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">供应商资质附件管理</span><span class="en">Supplier Document Management</span></h5>
+        <p><span class="zh">供应商主数据可附挂资质文件并设置到期提醒，采购流程中可配置资质过期供应商的采购警示，降低合规风险。</span><span class="en">Supplier master data supports document attachments with expiry reminders. Purchase flow can be configured to warn when ordering from suppliers with expired qualifications.</span></p>
+      </div>
+      <div class="sol-item">
+        <h5><span class="zh">退货全流程串联</span><span class="en">End-to-end Returns Flow</span></h5>
+        <p><span class="zh">退货入库（Return） → 质检判定 → 换货 SO/Delivery 或退款 AR Credit Memo → 成本自动冲销，B1 内完整串联，账务实时更新。</span><span class="en">Returns receipt → QC determination → exchange SO/Delivery or AR Credit Memo → auto cost reversal: fully linked in B1 with real-time accounting updates.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-wrap">
+    <div class="flow-title"><span class="zh">典型业务流程（食品分销）</span><span class="en">Typical Business Flow (Food Distribution)</span></div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-step-num">01</div><div class="flow-step-name"><span class="zh">采购入库</span><span class="en">Purchase Receipt</span></div><div class="flow-step-mod">PR · GRPO</div></div>
+      <div class="flow-step"><div class="flow-step-num">02</div><div class="flow-step-name"><span class="zh">批次效期登记</span><span class="en">Batch Expiry Entry</span></div><div class="flow-step-mod">INV · Batch</div></div>
+      <div class="flow-step"><div class="flow-step-num">03</div><div class="flow-step-name"><span class="zh">进口费用摊入</span><span class="en">Landed Cost</span></div><div class="flow-step-mod">Fin · Landed Cost</div></div>
+      <div class="flow-step"><div class="flow-step-num">04</div><div class="flow-step-name"><span class="zh">销售下单</span><span class="en">Sales Order</span></div><div class="flow-step-mod">SA · SO</div></div>
+      <div class="flow-step"><div class="flow-step-num">05</div><div class="flow-step-name"><span class="zh">FEFO 出库</span><span class="en">FEFO Delivery</span></div><div class="flow-step-mod">INV · Delivery</div></div>
+      <div class="flow-step"><div class="flow-step-num">06</div><div class="flow-step-name"><span class="zh">开票收款</span><span class="en">Invoice & Payment</span></div><div class="flow-step-mod">SA · AR · Fin</div></div>
+      <div class="flow-step"><div class="flow-step-num">07</div><div class="flow-step-name"><span class="zh">效期预警处理</span><span class="en">Expiry Alert Action</span></div><div class="flow-step-mod">Report · Action</div></div>
+    </div>
+  </div>
+
+  <div class="ind-cta">
+    <p><span class="zh">食品 / 分销企业免费评估：我们会了解您的批次效期管理需求、价格体系复杂度与进口合规要求，给出具体方案。</span><span class="en">Free assessment for food / distribution businesses: we'll understand your batch expiry requirements, pricing complexity and import compliance needs, then provide a concrete plan.</span></p>
+    <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Free Assessment →</span></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom">
+    <p>© 2025 CoreSystems 信息技术有限公司 · tiger.chen@coresystems.cn · www.coresystems.cn</p>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--muted)">SAP Business One Partner</p>
+  </div>
+</footer>
+
+<script>
+function toggleLang(){
+  document.documentElement.dataset.lang=document.documentElement.dataset.lang==='zh'?'en':'zh';
+}
+
+function jumpTo(ind, el){
+  document.querySelectorAll('.ind-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const target=document.getElementById(ind);
+  if(target){
+    const offset=64+52; // nav + ind-bar height
+    const top=target.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top,behavior:'smooth'});
+  }
+}
+
+// Sync active tab on scroll
+const sections=['trade','mfg','ecom','food'];
+const tabs=document.querySelectorAll('.ind-tab');
+const navH=64+52;
+window.addEventListener('scroll',()=>{
+  let current='trade';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-navH-10)current=id;
+  });
+  tabs.forEach(t=>{
+    t.classList.toggle('active',t.dataset.ind===current);
+  });
+});
+</script>
+</body>
+</html>
