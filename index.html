@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreSystems 信息技术有限公司 · SAP Business One 实施与服务</title>
+<meta name="description" content="CoreSystems — SAP Business One 实施、版本升级、运维、定制开发服务商。覆盖贸易、工贸一体、制造装配、跨境电商行业。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "CoreSystems 信息技术有限公司",
+  "alternateName": "CoreSystems Information Technology Co., Ltd.",
+  "url": "https://www.coresystems.cn",
+  "description": "SAP Business One 实施、运维、定制开发、版本升级服务商，覆盖贸易、工贸、制造、跨境电商行业。",
+  "email": "tiger.chen@coresystems.cn",
+  "areaServed": "CN",
+  "knowsAbout": ["SAP Business One","ERP Implementation","SAP B1 Support","SAP B1 Upgrade","SAP B1 Customization"]
+}
+</script>
+
+<style>
+/* ── TOKENS ── */
+:root {
+  --navy:    #0b1220;
+  --navy-2:  #111c30;
+  --navy-3:  #162240;
+  --accent:  #2d7dd2;
+  --accent-2:#4a9eff;
+  --gold:    #c9a84c;
+  --green:   #4caf82;
+  --white:   #f0f4fa;
+  --muted:   #8899b4;
+  --border:  rgba(255,255,255,0.08);
+  --border-2:rgba(255,255,255,0.16);
+  --mono:    'IBM Plex Mono', monospace;
+  --sans-en: 'Inter', sans-serif;
+  --sans-zh: 'Noto Sans SC', sans-serif;
+  --r: 3px;
+
+  /* Industry colors */
+  --c-trade: #2d7dd2;
+  --c-mfg:   #c9a84c;
+  --c-ecom:  #4caf82;
+  --c-food:  #c05c7e;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--sans-zh);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+[data-lang="zh"] .en { display: none; }
+[data-lang="en"] .zh { display: none; }
+[data-lang="en"] body { font-family: var(--sans-en); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(11,18,32,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo-mark {
+  width: 32px; height: 32px;
+  background: var(--accent); border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  color: #fff; letter-spacing: -1px;
+}
+.nav-logo-text { font-size: 15px; font-weight: 500; }
+.nav-logo-text span { color: var(--muted); font-weight: 300; font-size: 12px; display: block; line-height: 1.2; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-size: 13px; color: var(--muted); transition: color .2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang-btn {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  cursor: pointer; border: 1px solid var(--border-2);
+  padding: 4px 10px; border-radius: var(--r);
+  transition: all .2s; background: transparent;
+}
+.lang-btn:hover { color: var(--white); border-color: var(--accent); }
+.nav-cta {
+  background: var(--accent); color: #fff;
+  font-size: 13px; font-weight: 500;
+  padding: 8px 20px; border-radius: var(--r);
+  transition: background .2s; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--accent-2); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid background */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(45,125,210,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,125,210,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 40%, transparent 100%);
+}
+
+/* Glow orbs */
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,125,210,0.08) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 3px;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block; width: 24px; height: 1px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 28px;
+  max-width: 780px;
+}
+.hero h1 .line-dim { color: var(--muted); font-weight: 300; }
+.hero h1 .line-accent { color: var(--accent-2); }
+
+.hero-sub {
+  font-size: 16px; color: var(--muted);
+  max-width: 520px; line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+/* Stat row */
+.stat-row {
+  display: flex; gap: 0;
+  margin-bottom: 64px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  width: fit-content;
+}
+.stat {
+  padding: 20px 32px;
+  border-right: 1px solid var(--border);
+  background: var(--navy-2);
+}
+.stat:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--mono); font-size: 26px; font-weight: 500;
+  color: var(--accent-2); line-height: 1; margin-bottom: 5px;
+}
+.stat-label { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* ── INDUSTRY SELECTOR (signature element) ── */
+.ind-selector-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 3px;
+  color: var(--muted); text-transform: uppercase; margin-bottom: 14px;
+}
+
+.ind-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.ind-btn {
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  padding: 22px 20px;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.ind-btn::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.ind-btn:hover::before,
+.ind-btn.active::before { transform: scaleX(1); }
+
+.ind-btn:hover,
+.ind-btn.active {
+  background: rgba(255,255,255,0.03);
+  border-color: var(--border-2);
+}
+
+.ind-btn[data-ind="trade"] { --c: var(--c-trade); }
+.ind-btn[data-ind="mfg"]   { --c: var(--c-mfg); }
+.ind-btn[data-ind="ecom"]  { --c: var(--c-ecom); }
+.ind-btn[data-ind="food"]  { --c: var(--c-food); }
+
+.ind-btn-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--c);
+  margin-bottom: 12px;
+  transition: transform .2s;
+}
+.ind-btn:hover .ind-btn-dot,
+.ind-btn.active .ind-btn-dot { transform: scale(1.4); }
+
+.ind-btn-name {
+  font-size: 14px; font-weight: 500; margin-bottom: 4px;
+  color: var(--white); line-height: 1.3;
+}
+.ind-btn-tag {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--muted); letter-spacing: 0.5px;
+}
+
+/* ── INDUSTRY PANEL (appears below selector) ── */
+.ind-panel {
+  background: var(--navy-3);
+  border: 1px solid var(--border-2);
+  display: none;
+  animation: panelIn .2s ease;
+}
+.ind-panel.visible { display: grid; grid-template-columns: 260px 1fr; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-left {
+  padding: 28px 24px;
+  border-right: 1px solid var(--border);
+}
+.panel-ind-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.panel-modules {
+  display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 18px;
+}
+.pmod {
+  font-family: var(--mono); font-size: 10px;
+  padding: 3px 8px; border-radius: 2px;
+  border: 1px solid; background: rgba(255,255,255,0.03);
+}
+.panel-meta { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.pmeta-row { font-size: 12px; }
+.pmeta-key { color: var(--muted); margin-bottom: 2px; font-size: 11px; }
+.pmeta-val { color: var(--white); }
+
+.panel-right {
+  padding: 28px 32px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.panel-pains {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.pain-item {
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.pain-arrow {
+  font-family: var(--mono); font-size: 11px;
+  flex-shrink: 0; margin-top: 3px;
+}
+.pain-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pain-text strong { color: var(--white); font-weight: 400; display: block; }
+
+.panel-cta-row {
+  display: flex; gap: 10px; align-items: center;
+  padding-top: 16px; border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.panel-cta-row p { font-size: 12px; color: var(--muted); flex: 1; min-width: 200px; }
+
+/* ── SERVICES STRIP ── */
+.services-strip {
+  max-width: 1100px; margin: 80px auto 0;
+  padding: 0 40px;
+}
+.strip-eyebrow {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 3px;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 20px;
+}
+.svc-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;
+}
+.svc-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--navy-2); border: 1px solid var(--border);
+  padding: 10px 18px; border-radius: var(--r);
+  font-size: 13px; color: var(--muted);
+  transition: all .2s; cursor: default;
+}
+.svc-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.svc-pill:hover { color: var(--white); border-color: var(--border-2); }
+
+/* ── HOW WE WORK ── */
+.how-section {
+  max-width: 1100px; margin: 0 auto;
+  padding: 80px 40px;
+  border-top: 1px solid var(--border);
+}
+.how-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  margin-top: 32px;
+}
+.how-card {
+  background: var(--navy-2); border: 1px solid var(--border);
+  padding: 30px 26px;
+}
+.how-num {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  color: var(--gold); margin-bottom: 14px;
+}
+.how-title { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+.how-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── FINAL CTA ── */
+.final-cta {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 40px 100px;
+}
+.cta-box {
+  background: linear-gradient(135deg, var(--navy-3) 0%, rgba(22,34,64,0.6) 100%);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  padding: 64px 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px; flex-wrap: wrap;
+  position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,125,210,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-box h2 {
+  font-size: clamp(20px, 3vw, 32px); font-weight: 600;
+  letter-spacing: -0.3px; margin-bottom: 10px; line-height: 1.25;
+}
+.cta-box h2 em { font-style: normal; color: var(--accent-2); }
+.cta-box p { font-size: 14px; color: var(--muted); max-width: 440px; line-height: 1.8; }
+.cta-btns { display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-primary {
+  background: var(--accent); color: #fff;
+  padding: 13px 30px; border-radius: var(--r);
+  font-size: 14px; font-weight: 500; transition: background .2s;
+  white-space: nowrap;
+}
+.btn-primary:hover { background: var(--accent-2); }
+.btn-ghost {
+  border: 1px solid var(--border-2); color: var(--muted);
+  padding: 13px 30px; border-radius: var(--r);
+  font-size: 14px; transition: all .2s; white-space: nowrap;
+}
+.btn-ghost:hover { color: var(--white); border-color: var(--accent); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy-3);
+  border-top: 1px solid var(--border);
+  padding: 40px;
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  align-items: flex-start; flex-wrap: wrap; gap: 32px;
+}
+.footer-brand p { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 260px; line-height: 1.7; }
+.footer-nav { display: flex; gap: 40px; flex-wrap: wrap; }
+.footer-col h4 {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+}
+.footer-col a {
+  display: block; font-size: 13px; color: var(--muted);
+  margin-bottom: 8px; transition: color .2s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: 1100px; margin: 32px auto 0;
+  padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 12px; color: var(--muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .stat-row { width: 100%; overflow-x: auto; }
+  .ind-selector { grid-template-columns: 1fr 1fr; }
+  .ind-panel.visible { grid-template-columns: 1fr; }
+  .panel-left { border-right: none; border-bottom: 1px solid var(--border); }
+  .panel-pains { grid-template-columns: 1fr; }
+  .services-strip { padding: 0 24px; }
+  .how-section { padding: 60px 24px; }
+  .how-grid { grid-template-columns: 1fr; }
+  .final-cta { padding: 0 24px 80px; }
+  .cta-box { padding: 40px 28px; flex-direction: column; align-items: flex-start; }
+  footer { padding: 36px 24px; }
+  .footer-nav { gap: 28px; }
+}
+@media (max-width: 560px) {
+  .ind-selector { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 28px; }
+  .stat-row { flex-direction: column; width: 100%; }
+  .stat { border-right: none; border-bottom: 1px solid var(--border); }
+  .stat:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">CS</div>
+    <div class="nav-logo-text">
+      CoreSystems
+      <span class="zh">信息技术有限公司</span>
+      <span class="en">Information Technology</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="coresystems_about.html" class="zh">关于我们</a>
+    <a href="coresystems_about.html" class="en">About</a>
+    <a href="coresystems_services.html" class="zh">服务</a>
+    <a href="coresystems_services.html" class="en">Services</a>
+    <a href="coresystems_industries.html" class="zh">行业</a>
+    <a href="coresystems_industries.html" class="en">Industries</a>
+    <a href="coresystems_cases.html" class="zh">案例</a>
+    <a href="coresystems_cases.html" class="en">Cases</a>
+    <a href="coresystems_contact.html" class="zh">联系我们</a>
+    <a href="coresystems_contact.html" class="en">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">EN / 中</button>
+    <a href="coresystems_contact.html" class="nav-cta">
+      <span class="zh">预约评估</span>
+      <span class="en">Book Assessment</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-eyebrow">
+      <span class="zh">SAP Business One · 全周期服务商</span>
+      <span class="en">SAP Business One · Full-lifecycle Partner</span>
+    </div>
+
+    <h1>
+      <span class="zh">
+        我们交付的不是<br>
+        <span class="line-dim">实施项目</span><br>
+        <span class="line-accent">而是可用的结果</span>
+      </span>
+      <span class="en">
+        We don't deliver<br>
+        <span class="line-dim">implementation projects</span><br>
+        <span class="line-accent">we deliver working outcomes</span>
+      </span>
+    </h1>
+
+    <p class="hero-sub">
+      <span class="zh">CoreSystems 专注 SAP B1 十年以上。新装上线、版本升级、运维支持、定制开发——每项服务用清单定义，不用形容词承诺。</span>
+      <span class="en">CoreSystems has focused on SAP B1 for over a decade. Greenfield, upgrades, support, custom dev — every service defined by checklists, not adjectives.</span>
+    </p>
+
+    <!-- STATS -->
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label zh">SAP B1 专注年限</div>
+        <div class="stat-label en">Years on SAP B1</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label zh">上线交付客户</div>
+        <div class="stat-label en">Go-live clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">v10</div>
+        <div class="stat-label zh">支持最新版本</div>
+        <div class="stat-label en">Latest version</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label zh">核心行业覆盖</div>
+        <div class="stat-label en">Core industries</div>
+      </div>
+    </div>
+
+    <!-- INDUSTRY SELECTOR -->
+    <div class="ind-selector-label">
+      <span class="zh">选择您的行业，查看对应方案 ↓</span>
+      <span class="en">Select your industry to see the relevant solution ↓</span>
+    </div>
+
+    <div class="ind-selector">
+      <div class="ind-btn" data-ind="trade" onclick="selectInd('trade', this)">
+        <div class="ind-btn-dot"></div>
+        <div class="ind-btn-name zh">贸易 / 工贸一体</div>
+        <div class="ind-btn-name en">Trade / Mixed Mfg</div>
+        <div class="ind-btn-tag">Fin · PR · SA · INV ± Prod</div>
+      </div>
+      <div class="ind-btn" data-ind="mfg" onclick="selectInd('mfg', this)">
+        <div class="ind-btn-dot"></div>
+        <div class="ind-btn-name zh">制造 / 装配</div>
+        <div class="ind-btn-name en">Manufacturing</div>
+        <div class="ind-btn-tag">Fin · Prod · MRP · WMS</div>
+      </div>
+      <div class="ind-btn" data-ind="ecom" onclick="selectInd('ecom', this)">
+        <div class="ind-btn-dot"></div>
+        <div class="ind-btn-name zh">跨境电商</div>
+        <div class="ind-btn-name en">Cross-border E-com</div>
+        <div class="ind-btn-tag">Fin · INV · API Integration</div>
+      </div>
+      <div class="ind-btn" data-ind="food" onclick="selectInd('food', this)">
+        <div class="ind-btn-dot"></div>
+        <div class="ind-btn-name zh">食品 / 分销</div>
+        <div class="ind-btn-name en">Food & Distribution</div>
+        <div class="ind-btn-tag">Fin · INV · 批次效期 · FEFO</div>
+      </div>
+    </div>
+
+    <!-- INDUSTRY PANELS -->
+    <div class="ind-panel" id="panel-trade">
+      <div class="panel-left">
+        <div class="panel-ind-label" style="color:var(--c-trade)">
+          <span class="zh">贸易 / 工贸一体</span><span class="en">Trade / Mixed Mfg</span>
+        </div>
+        <div class="panel-modules">
+          <span class="pmod" style="color:var(--c-trade);border-color:rgba(45,125,210,0.3)">Fin</span>
+          <span class="pmod" style="color:var(--c-trade);border-color:rgba(45,125,210,0.3)">PR</span>
+          <span class="pmod" style="color:var(--c-trade);border-color:rgba(45,125,210,0.3)">SA</span>
+          <span class="pmod" style="color:var(--c-trade);border-color:rgba(45,125,210,0.3)">INV</span>
+          <span class="pmod" style="color:var(--c-trade);border-color:rgba(45,125,210,0.3)">±Prod</span>
+          <span class="pmod" style="color:var(--c-trade);border-color:rgba(45,125,210,0.3)">±MRP</span>
+        </div>
+        <div class="panel-meta">
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">典型交付周期</div><div class="pmeta-key en">Timeline</div>
+            <div class="pmeta-val">6 – 10 weeks</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">成本方法</div><div class="pmeta-key en">Cost Method</div>
+            <div class="pmeta-val zh">移动平均（首选）</div><div class="pmeta-val en">Moving Average</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">典型集成</div><div class="pmeta-key en">Integrations</div>
+            <div class="pmeta-val">CRM · 银行接口 · 电商</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-right">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:12px"><span class="zh">我们解决的核心问题</span><span class="en">Core Problems We Solve</span></div>
+          <div class="panel-pains">
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-trade)">→</span><div class="pain-text"><strong class="zh">库存与财务对不上</strong><strong class="en">Inventory vs. Finance mismatch</strong><span class="zh">月末对账耗时 3–5 天，依赖 Excel 调整</span><span class="en">3–5 day month-end reconciliation on Excel</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-trade)">→</span><div class="pain-text"><strong class="zh">毛利不透明</strong><strong class="en">Opaque gross margin</strong><span class="zh">报价时不知成本，事后靠 Excel 拼凑</span><span class="en">No cost visibility at quote time</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-trade)">→</span><div class="pain-text"><strong class="zh">采购付款失控</strong><strong class="en">Procurement control gap</strong><span class="zh">PO / 入库 / 付款三环节分散，重复付款</span><span class="en">PO / receipt / payment in separate systems</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-trade)">→</span><div class="pain-text"><strong class="zh">多币种汇兑混乱</strong><strong class="en">Multi-currency chaos</strong><span class="zh">外汇重估漏做，财报失真</span><span class="en">Missed FX revaluation distorts financials</span></div></div>
+          </div>
+        </div>
+        <div class="panel-cta-row">
+          <p class="zh">我们有完整的贸易行业交付案例，从需求确认到上线门禁，全程字段化交付。</p>
+          <p class="en">We have full trade-industry delivery cases, from requirements sign-off to go-live gate — all field-defined.</p>
+          <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Assessment →</span></a>
+          <a href="coresystems_industries.html" class="btn-ghost"><span class="zh">了解详情</span><span class="en">Learn More</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ind-panel" id="panel-mfg">
+      <div class="panel-left">
+        <div class="panel-ind-label" style="color:var(--c-mfg)">
+          <span class="zh">制造 / 装配</span><span class="en">Manufacturing / Assembly</span>
+        </div>
+        <div class="panel-modules">
+          <span class="pmod" style="color:var(--c-mfg);border-color:rgba(201,168,76,0.3)">Fin</span>
+          <span class="pmod" style="color:var(--c-mfg);border-color:rgba(201,168,76,0.3)">PR</span>
+          <span class="pmod" style="color:var(--c-mfg);border-color:rgba(201,168,76,0.3)">SA</span>
+          <span class="pmod" style="color:var(--c-mfg);border-color:rgba(201,168,76,0.3)">INV</span>
+          <span class="pmod" style="color:var(--c-mfg);border-color:rgba(201,168,76,0.3)">Prod</span>
+          <span class="pmod" style="color:var(--c-mfg);border-color:rgba(201,168,76,0.3)">MRP</span>
+          <span class="pmod" style="color:var(--c-mfg);border-color:rgba(201,168,76,0.3)">±WMS</span>
+        </div>
+        <div class="panel-meta">
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">典型交付周期</div><div class="pmeta-key en">Timeline</div>
+            <div class="pmeta-val">10 – 16 weeks</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">成本方法</div><div class="pmeta-key en">Cost Method</div>
+            <div class="pmeta-val zh">标准成本（项目初期锁定）</div><div class="pmeta-val en">Standard Cost (locked early)</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">典型集成</div><div class="pmeta-key en">Integrations</div>
+            <div class="pmeta-val">MES · WMS · 条码/PDA</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-right">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:12px"><span class="zh">我们解决的核心问题</span><span class="en">Core Problems We Solve</span></div>
+          <div class="panel-pains">
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-mfg)">→</span><div class="pain-text"><strong class="zh">BOM 版本混乱</strong><strong class="en">BOM version chaos</strong><span class="zh">多版本 Excel 维护，投料用错版本</span><span class="en">Multi-version Excel BOMs; wrong version at issue</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-mfg)">→</span><div class="pain-text"><strong class="zh">工单成本归集不准</strong><strong class="en">Work order cost inaccuracy</strong><span class="zh">差异率 ±15%，月末人工分摊不可追溯</span><span class="en">±15% variance; manual allocation untraceable</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-mfg)">→</span><div class="pain-text"><strong class="zh">MRP 计划缺失</strong><strong class="en">No MRP planning</strong><span class="zh">原材料积压或断料并存，交期延误</span><span class="en">Simultaneous overstock and stockouts</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-mfg)">→</span><div class="pain-text"><strong class="zh">批次追溯断层</strong><strong class="en">Batch traceability gap</strong><span class="zh">无法从成品反查原材料来源批次</span><span class="en">Can't trace FG back to raw material batch</span></div></div>
+          </div>
+        </div>
+        <div class="panel-cta-row">
+          <p class="zh">我们有机械装配制造企业的完整二期扩建案例，工单成本差异率从 ±15% 降至 ±3%。</p>
+          <p class="en">We have a full Phase 2 expansion case for a mechanical assembly manufacturer — WO cost variance reduced from ±15% to ±3%.</p>
+          <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Assessment →</span></a>
+          <a href="coresystems_industries.html" class="btn-ghost"><span class="zh">了解详情</span><span class="en">Learn More</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ind-panel" id="panel-ecom">
+      <div class="panel-left">
+        <div class="panel-ind-label" style="color:var(--c-ecom)">
+          <span class="zh">跨境电商</span><span class="en">Cross-border E-commerce</span>
+        </div>
+        <div class="panel-modules">
+          <span class="pmod" style="color:var(--c-ecom);border-color:rgba(76,175,130,0.3)">Fin</span>
+          <span class="pmod" style="color:var(--c-ecom);border-color:rgba(76,175,130,0.3)">PR</span>
+          <span class="pmod" style="color:var(--c-ecom);border-color:rgba(76,175,130,0.3)">SA</span>
+          <span class="pmod" style="color:var(--c-ecom);border-color:rgba(76,175,130,0.3)">INV</span>
+          <span class="pmod" style="color:var(--c-ecom);border-color:rgba(76,175,130,0.3)">API</span>
+          <span class="pmod" style="color:var(--c-ecom);border-color:rgba(76,175,130,0.3)">Landed Cost</span>
+        </div>
+        <div class="panel-meta">
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">典型交付周期</div><div class="pmeta-key en">Timeline</div>
+            <div class="pmeta-val">8 – 14 weeks</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">支持平台</div><div class="pmeta-key en">Platforms</div>
+            <div class="pmeta-val">Amazon · Shopify · TikTok Shop</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">币种</div><div class="pmeta-key en">Currencies</div>
+            <div class="pmeta-val">USD · EUR · GBP · CNY</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-right">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:12px"><span class="zh">我们解决的核心问题</span><span class="en">Core Problems We Solve</span></div>
+          <div class="panel-pains">
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-ecom)">→</span><div class="pain-text"><strong class="zh">多平台订单手工汇总</strong><strong class="en">Manual multi-platform order aggregation</strong><span class="zh">每天 3 小时人工导出对账，错漏频发</span><span class="en">3 hrs/day manual export and reconciliation</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-ecom)">→</span><div class="pain-text"><strong class="zh">SKU 利润算不清</strong><strong class="en">SKU profitability unclear</strong><span class="zh">头程/广告/佣金无法归集到 SKU 维度</span><span class="en">Freight/ad/commission can't aggregate to SKU</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-ecom)">→</span><div class="pain-text"><strong class="zh">FBA 库存与账面不符</strong><strong class="en">FBA vs. book stock mismatch</strong><span class="zh">补货决策靠人工核对，频繁断货</span><span class="en">Replenishment decisions rely on manual check</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-ecom)">→</span><div class="pain-text"><strong class="zh">多币种回款对账耗时</strong><strong class="en">Multi-currency settlement complexity</strong><span class="zh">Amazon/PayPal/Shopify 汇率差核对困难</span><span class="en">Different currencies and rates across platforms</span></div></div>
+          </div>
+        </div>
+        <div class="panel-cta-row">
+          <p class="zh">我们完成过 Amazon + Shopify 双平台集成项目，订单自动同步率 99.2%，日均人工对账归零。</p>
+          <p class="en">We've delivered Amazon + Shopify dual-platform integration with 99.2% auto-sync rate and zero daily manual reconciliation.</p>
+          <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Assessment →</span></a>
+          <a href="coresystems_industries.html" class="btn-ghost"><span class="zh">了解详情</span><span class="en">Learn More</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ind-panel" id="panel-food">
+      <div class="panel-left">
+        <div class="panel-ind-label" style="color:var(--c-food)">
+          <span class="zh">食品 / 分销</span><span class="en">Food & Distribution</span>
+        </div>
+        <div class="panel-modules">
+          <span class="pmod" style="color:var(--c-food);border-color:rgba(192,92,126,0.3)">Fin</span>
+          <span class="pmod" style="color:var(--c-food);border-color:rgba(192,92,126,0.3)">PR</span>
+          <span class="pmod" style="color:var(--c-food);border-color:rgba(192,92,126,0.3)">SA</span>
+          <span class="pmod" style="color:var(--c-food);border-color:rgba(192,92,126,0.3)">INV+批次</span>
+          <span class="pmod" style="color:var(--c-food);border-color:rgba(192,92,126,0.3)">FEFO</span>
+          <span class="pmod" style="color:var(--c-food);border-color:rgba(192,92,126,0.3)">Landed Cost</span>
+        </div>
+        <div class="panel-meta">
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">典型交付周期</div><div class="pmeta-key en">Timeline</div>
+            <div class="pmeta-val">8 – 12 weeks</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">关键功能</div><div class="pmeta-key en">Key Features</div>
+            <div class="pmeta-val zh">批次效期 · FEFO · 多价格表</div>
+            <div class="pmeta-val en">Batch expiry · FEFO · Price lists</div>
+          </div>
+          <div class="pmeta-row">
+            <div class="pmeta-key zh">成本方法</div><div class="pmeta-key en">Cost Method</div>
+            <div class="pmeta-val zh">移动平均（含 Landed Cost）</div>
+            <div class="pmeta-val en">Moving Avg + Landed Cost</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-right">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:12px"><span class="zh">我们解决的核心问题</span><span class="en">Core Problems We Solve</span></div>
+          <div class="panel-pains">
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-food)">→</span><div class="pain-text"><strong class="zh">批次效期管理缺失</strong><strong class="en">Batch expiry management gap</strong><span class="zh">临期品未预警，过期报废损失大</span><span class="en">No near-expiry alerts; costly write-offs</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-food)">→</span><div class="pain-text"><strong class="zh">出库不遵守 FEFO</strong><strong class="en">FEFO not enforced</strong><span class="zh">仓库随意选批次，旧批次积压至过期</span><span class="en">Random batch selection; old stock expires</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-food)">→</span><div class="pain-text"><strong class="zh">多客户价格体系混乱</strong><strong class="en">Multi-customer pricing chaos</strong><span class="zh">KA/渠道/零售价靠人工记忆，报价出错</span><span class="en">KA/channel/retail prices memorised manually</span></div></div>
+            <div class="pain-item"><span class="pain-arrow" style="color:var(--c-food)">→</span><div class="pain-text"><strong class="zh">进口费用未入成本</strong><strong class="en">Import costs not in COGS</strong><span class="zh">关税/头程未摊入，毛利虚高失真</span><span class="en">Duty/freight excluded; margin overstated</span></div></div>
+          </div>
+        </div>
+        <div class="panel-cta-row">
+          <p class="zh">我们有食品分销企业升级 + FEFO 落地案例，升级周期 4 周，零数据丢失，首次实现临期品系统预警。</p>
+          <p class="en">We have a food distributor upgrade + FEFO implementation case: 4-week upgrade, zero data loss, first-ever automated near-expiry alerts.</p>
+          <a href="coresystems_contact.html" class="btn-primary"><span class="zh">预约免费评估 →</span><span class="en">Book Assessment →</span></a>
+          <a href="coresystems_industries.html" class="btn-ghost"><span class="zh">了解详情</span><span class="en">Learn More</span></a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /hero-inner -->
+</div><!-- /hero -->
+
+<!-- SERVICES STRIP -->
+<div class="services-strip">
+  <div class="strip-eyebrow">
+    <span class="zh">服务目录 · 7 个可独立签约的服务包</span>
+    <span class="en">Service Catalogue · 7 independently engageable packages</span>
+  </div>
+  <div class="svc-pills">
+    <a href="coresystems_services.html" class="svc-pill"><span class="svc-pill-dot"></span><span class="zh">新装上线</span><span class="en">Greenfield</span></a>
+    <a href="coresystems_services.html" class="svc-pill"><span class="svc-pill-dot"></span><span class="zh">多公司 / 集团</span><span class="en">Multi-Company</span></a>
+    <a href="coresystems_services.html" class="svc-pill"><span class="svc-pill-dot"></span><span class="zh">版本升级</span><span class="en">Version Upgrade</span></a>
+    <a href="coresystems_services.html" class="svc-pill"><span class="svc-pill-dot"></span><span class="zh">日常运维 Support</span><span class="en">Ongoing Support</span></a>
+    <a href="coresystems_services.html" class="svc-pill"><span class="svc-pill-dot"></span><span class="zh">定制开发 / Addon</span><span class="en">Custom Dev</span></a>
+    <a href="coresystems_services.html" class="svc-pill"><span class="svc-pill-dot"></span><span class="zh">第三方集成</span><span class="en">Integration</span></a>
+    <a href="coresystems_services.html" class="svc-pill"><span class="svc-pill-dot"></span><span class="zh">数据治理</span><span class="en">Data Governance</span></a>
+  </div>
+</div>
+
+<!-- HOW WE WORK -->
+<div class="how-section">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:10px">
+    <span class="zh">交付原则</span><span class="en">Delivery Principles</span>
+  </div>
+  <div style="font-size:clamp(18px,2.5vw,28px);font-weight:600;letter-spacing:-0.3px">
+    <span class="zh">三件事我们从不妥协</span>
+    <span class="en">Three things we never compromise on</span>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">原则 01 · PRINCIPLE</div>
+      <div class="how-title"><span class="zh">字段优先，不用形容词</span><span class="en">Fields over adjectives</span></div>
+      <div class="how-desc"><span class="zh">每项服务用清单和字段定义范围边界。"做财务"不是承诺，"Fin 含科目 / 凭证 / AR / AP / 银行对账 / 月末关账"才是。</span><span class="en">Every service is scoped by checklists and field definitions. "Do finance" is not a commitment; "Fin: CoA, GL, AR, AP, bank recon, period-end close" is.</span></div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">原则 02 · PRINCIPLE</div>
+      <div class="how-title"><span class="zh">上线门禁，不靠感觉</span><span class="en">Go-live gates, not gut feel</span></div>
+      <div class="how-desc"><span class="zh">每个项目有可量化的上线门禁：UAT 通过率 ≥95%、数据差异率 &lt;0.1%、月末关账演练通过——全部写入合同。</span><span class="en">Every project has quantifiable go-live gates: UAT ≥95%, data variance &lt;0.1%, period-end rehearsal passed — all in the contract.</span></div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">原则 03 · PRINCIPLE</div>
+      <div class="how-title"><span class="zh">源代码归客户所有</span><span class="en">Source code belongs to you</span></div>
+      <div class="how-desc"><span class="zh">所有定制开发的 Addon 与集成接口，源代码随交付件移交。不以代码换长期绑定，技术文档同步提供。</span><span class="en">All custom Addon and integration source code is transferred at delivery. No code lock-in; technical documentation included.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="cta-box">
+    <div>
+      <h2>
+        <span class="zh">不确定从哪里开始？<br><em>预约 30 分钟免费评估</em></span>
+        <span class="en">Not sure where to start?<br><em>Book a 30-minute free assessment</em></span>
+      </h2>
+      <p><span class="zh">告诉我们您的行业、当前版本、核心痛点和预算范围，我们给出具体的服务组合建议——不是销售话术，是字段和清单。</span><span class="en">Tell us your industry, current version, core pain points and budget range. We'll give you a specific service recommendation — not a sales pitch, but fields and checklists.</span></p>
+    </div>
+    <div class="cta-btns">
+      <a href="coresystems_contact.html" class="btn-primary"><span class="zh">填写评估表单 →</span><span class="en">Fill Assessment Form →</span></a>
+      <a href="coresystems_cases.html" class="btn-ghost"><span class="zh">先看交付案例</span><span class="en">View Case Studies</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">CS</div>
+        <div class="nav-logo-text">CoreSystems<span style="color:var(--muted);font-size:12px;display:block">信息技术有限公司</span></div>
+      </div>
+      <p class="zh">SAP Business One 实施、运维、定制开发与集成服务商。覆盖贸易、工贸、制造、跨境电商行业。</p>
+      <p class="en">SAP Business One implementation, support, custom dev and integration partner. Trade, manufacturing, cross-border e-commerce.</p>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-col">
+        <h4><span class="zh">导航</span><span class="en">Pages</span></h4>
+        <a href="coresystems_about.html"><span class="zh">关于我们</span><span class="en">About</span></a>
+        <a href="coresystems_services.html"><span class="zh">服务总览</span><span class="en">Services</span></a>
+        <a href="coresystems_industries.html"><span class="zh">行业解决方案</span><span class="en">Industries</span></a>
+        <a href="coresystems_cases.html"><span class="zh">交付案例</span><span class="en">Cases</span></a>
+        <a href="coresystems_contact.html"><span class="zh">联系 / 预约评估</span><span class="en">Contact / Assessment</span></a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="zh">联系</span><span class="en">Contact</span></h4>
+        <a href="mailto:tiger.chen@coresystems.cn">tiger.chen@coresystems.cn</a>
+        <a href="coresystems_contact.html"><span class="zh">预约评估</span><span class="en">Book Assessment</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CoreSystems 信息技术有限公司 · www.coresystems.cn</p>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--muted)">SAP Business One Partner</p>
+  </div>
+</footer>
+
+<script>
+function toggleLang() {
+  const html = document.documentElement;
+  html.dataset.lang = html.dataset.lang === 'zh' ? 'en' : 'zh';
+}
+
+function selectInd(ind, el) {
+  // Toggle: clicking active button closes panel
+  const isActive = el.classList.contains('active');
+
+  // Reset all buttons and panels
+  document.querySelectorAll('.ind-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.ind-panel').forEach(p => p.classList.remove('visible'));
+
+  if (!isActive) {
+    el.classList.add('active');
+    const panel = document.getElementById('panel-' + ind);
+    if (panel) {
+      panel.classList.add('visible');
+      // Smooth scroll to panel on mobile
+      if (window.innerWidth < 900) {
+        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>
